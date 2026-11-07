@@ -1,0 +1,38 @@
+"MI management" - MiniLM fails completely.
+Returns earthquake relief, wartime telemedicine, cardiac MRI.
+Distances 1.56-1.64 vs 0.84 for a query it understands.
+Hypothesis: MedCPT will handle this correctly.
+"MI management"
+  MiniLM:  FAILS. Earthquake relief, wartime telemedicine. Distance 1.56-1.64
+  BM25:    WINS.  "Clinical Management of Myocardial Infarction" at rank 1. Score 8.53
+  Why: abstracts spell out "myocardial infarction (MI)", so the literal token
+       "mi" is present. BM25 matches it; MiniLM misreads MI as Michigan/miles.
+
+
+"MI management"
+  BM25:    WINS  - "Clinical Management of Myocardial Infarction" rank 1
+  MiniLM:  FAILS - earthquake relief, wartime telemedicine
+  MedCPT:  WINS  - all 3 cardiac (myocardial bridging, ACO, MI management)
+
+"first line treatment for type 2 diabetes"
+  BM25:    FAILS - CKD, cirrhosis, asthma
+  MiniLM:  WINS  - 3 relevant diabetes papers
+  MedCPT:  WINS  - guidelines, GLP-1, early insulin
+
+MedCPT handled both query types. Confirms pre-registered hypothesis that
+domain-trained embeddings resolve medical abbreviations that general
+embeddings misread.
+
+
+
+"first line treatment for type 2 diabetes"
+  bm25:          FAILS (CKD, cirrhosis, asthma)
+  minilm:        good
+  medcpt:        good
+  hybrid:        DEGRADED - RRF fused MedCPT's good list with BM25's bad one,
+                 returning diabetes-adjacent but off-target papers
+  hybrid_rerank: RECOVERED - guidelines paper back at rank 1, score 0.99 vs
+                 0.33 for rank 2. Sharp confidence gap.
+
+Observation: hybrid can underperform its stronger component when the weaker
+one fails. Cross-encoder reranking compensates.

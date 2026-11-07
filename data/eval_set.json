@@ -1,0 +1,430 @@
+
+    [
+  {
+    "qid": "q001",
+    "question": "CMD effect on MS disease activity",
+    "gold_pmids": ["42721850"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q002",
+    "question": "dupilumab response severe asthma microbiome",
+    "gold_pmids": ["42773061"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q003",
+    "question": "Why do existing genotype imputation panels perform poorly for Pacific Islander populations?",
+    "gold_pmids": ["42754676"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q004",
+    "question": "How does the way patients reinterpret their own health affect quality-of-life measurement after kidney transplantation?",
+    "gold_pmids": ["42766229"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q005",
+    "question": "TBI outcomes frailty older adults",
+    "gold_pmids": ["42775045"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q006",
+    "question": "semaglutide gynecological adverse effects",
+    "gold_pmids": ["42751094"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q007",
+    "question": "What neurological emergency can follow eclampsia and how does it typically present?",
+    "gold_pmids": ["42757081"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q008",
+    "question": "Could obesity and diabetes medications help with chronic inflammatory skin conditions?",
+    "gold_pmids": ["42728528"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q009",
+    "question": "Do women have worse recovery and survival than men after high-risk cardiac surgery?",
+    "gold_pmids": ["42622119"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q010",
+    "question": "CKD renal lipid accumulation mechanism",
+    "gold_pmids": ["42775821"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+
+  {
+    "qid": "q011",
+    "question": "How does rising ambient temperature threaten kidney health?",
+    "gold_pmids": ["42749859"],
+    "type": "natural",
+    "answerable": true
+  },
+
+  {
+    "qid": "q012",
+    "question": "SGHS eGFRcys eGFRcr ratio DKD outcomes",
+    "gold_pmids": ["42754334"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q013",
+    "question": "SGLT2 inhibitor effects on hemoglobin and bone turnover",
+    "gold_pmids": ["42754980"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q014",
+    "question": "What liver-secreted proteins connect fatty liver disease with type 2 diabetes?",
+    "gold_pmids": ["42737812"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q015",
+    "question": "DFU antibiotic prescribing drug interactions",
+    "gold_pmids": ["42740730"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q016",
+    "question": "Why do older patients from minority backgrounds use blood pressure monitoring gadgets less often?",
+    "gold_pmids": ["42713576"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q017",
+    "question": "How should clinicians decide whether to admit a patient with a skin infection?",
+    "gold_pmids": ["42759235"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q018",
+    "question": "short chain fatty acids bile acids host metabolism signaling",
+    "gold_pmids": ["42706976"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q019",
+    "question": "What grading system combines nasal cytology with comorbidities in nasal polyp disease?",
+    "gold_pmids": ["42587833"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q020",
+    "question": "Can engineered living tissue and soft robotics replace dialysis?",
+    "gold_pmids": ["42764249"],
+    "type": "natural",
+    "answerable": true
+  },
+
+    {
+    "qid": "q021",
+    "question": "When during pregnancy do the earliest molecular signs of pre-eclampsia appear in maternal blood?",
+    "gold_pmids": ["42762647"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q022",
+    "question": "ARI hospital admissions viral co-infection air quality",
+    "gold_pmids": ["42747984"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q023",
+    "question": "MINT trial recurrent MI troponin review",
+    "gold_pmids": ["42571785"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q024",
+    "question": "Does combining traditional Chinese exercise with weight training lower heart and metabolic risk in older diabetics?",
+    "gold_pmids": ["42723826"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q025",
+    "question": "How well is stroke cause investigation documented in low-resource African hospitals?",
+    "gold_pmids": ["42710329"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q026",
+    "question": "prolonged air leak pleural effusion after lung resection risk factors",
+    "gold_pmids": ["42735008"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q027",
+    "question": "COPD airflow obstruction severity AMI five year mortality",
+    "gold_pmids": ["42646620"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q028",
+    "question": "testosterone cypionate versus dexamethasone equine asthma",
+    "gold_pmids": ["42702362"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q029",
+    "question": "What is the quality of evidence for traditional herbal remedies added to standard asthma treatment?",
+    "gold_pmids": ["42759678"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q030",
+    "question": "How do researchers measure whether patients in Africa take their long-term medicines as prescribed?",
+    "gold_pmids": ["42749368"],
+    "type": "natural",
+    "answerable": true
+  },
+
+    {
+    "qid": "q031",
+    "question": "Why can a repaired heart shunt still progress to pulmonary vascular disease decades later at altitude?",
+    "gold_pmids": ["42763416"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q032",
+    "question": "PGL catecholamine induced cardiomyopathy DCM phenotype",
+    "gold_pmids": ["42733268"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q033",
+    "question": "GLP-1RA dual agonist weight loss heterogeneity meta-regression",
+    "gold_pmids": ["42733128"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q034",
+    "question": "COPD incident atrial fibrillation kidney disease meta-analysis",
+    "gold_pmids": ["42602993"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q035",
+    "question": "Why can't the tiered hospital network model used for stroke be applied directly to cardiogenic shock?",
+    "gold_pmids": ["42743341"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q036",
+    "question": "NSTEMI invasive versus conservative strategy patients over 75",
+    "gold_pmids": ["42640250"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q037",
+    "question": "Which interventions rank highest for stopping prediabetes becoming diabetes?",
+    "gold_pmids": ["42711998"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q038",
+    "question": "semaglutide SELECT trial MACE reduction mediated by thromboinflammation",
+    "gold_pmids": ["42738873"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q039",
+    "question": "exendin-4 Gila monster venom origin of diabetes drugs",
+    "gold_pmids": ["42749027"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q040",
+    "question": "GLP-1 RA mild cognitive impairment progression to dementia target trial emulation",
+    "gold_pmids": ["42769274"],
+    "type": "drug",
+    "answerable": true
+  },
+
+    {
+    "qid": "q041",
+    "question": "How was a consistent physiotherapy assessment for children with breathing problems rolled out across a national health service?",
+    "gold_pmids": ["42770384"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q042",
+    "question": "ribupatide HRS9531 dual agonist single and multiple ascending dose",
+    "gold_pmids": ["42764407"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q043",
+    "question": "REPRIEVE baseline HTN prevalence MACE people with HIV",
+    "gold_pmids": ["42699213"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q044",
+    "question": "LVT despite DOAC therapy in HFrEF anticoagulation duration",
+    "gold_pmids": ["42633126"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q045",
+    "question": "Do patients on newer injectable asthma drugs actually breathe better than those on standard inhalers?",
+    "gold_pmids": ["42763757"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q046",
+    "question": "Can automated reminders through a patient portal improve routine monitoring in type 2 diabetes?",
+    "gold_pmids": ["42771875"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q047",
+    "question": "What does a feasible exercise programme for older people with high blood pressure in the countryside look like?",
+    "gold_pmids": ["42773923"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q048",
+    "question": "bivalirudin versus heparin bleeding risk primary PCI STEMI",
+    "gold_pmids": ["42663356"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q049",
+    "question": "Can someone who had a kidney transplant years ago still be weaned off lifelong immunosuppression?",
+    "gold_pmids": ["42763042"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q050",
+    "question": "stress perfusion CMR ruling out left main and multivessel disease SPINS cohort",
+    "gold_pmids": ["42622598"],
+    "type": "specific",
+    "answerable": true
+  },
+    {
+    "qid": "q051",
+    "question": "Which scan is best at spotting a clot in the heart after a heart attack?",
+    "gold_pmids": ["42671745"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q052",
+    "question": "Does the male sex hormone speed up kidney function decline with age?",
+    "gold_pmids": ["42749053"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q053",
+    "question": "PCOS renamed PMOS nosology implications",
+    "gold_pmids": ["42550941"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q054",
+    "question": "What is known about dental and mouth problems in people with failing kidneys?",
+    "gold_pmids": ["42752066"],
+    "type": "natural",
+    "answerable": true
+  },
+  {
+    "qid": "q055",
+    "question": "BPA exposure gut-kidney axis CKD network toxicology",
+    "gold_pmids": ["42771980"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q056",
+    "question": "SGLT2 inhibitors after acute MI benefit beyond diabetic patients",
+    "gold_pmids": ["42659939"],
+    "type": "drug",
+    "answerable": true
+  },
+  {
+    "qid": "q057",
+    "question": "stress hyperglycemia ratio prognosis PCI dose-response",
+    "gold_pmids": ["42674805"],
+    "type": "specific",
+    "answerable": true
+  },
+  {
+    "qid": "q058",
+    "question": "PFO antebrachial vein thrombosis recurrent coronary thrombosis STEMI case",
+    "gold_pmids": ["42609934"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q059",
+    "question": "CRRT dose and circuit anticoagulation in cirrhosis ACLF registries",
+    "gold_pmids": ["42752385"],
+    "type": "abbreviation",
+    "answerable": true
+  },
+  {
+    "qid": "q060",
+    "question": "Which biologic should be chosen for severe asthma driven by type 2 inflammation?",
+    "gold_pmids": ["42751837"],
+    "type": "specific",
+    "answerable": true
+  }
+  
+
+]
