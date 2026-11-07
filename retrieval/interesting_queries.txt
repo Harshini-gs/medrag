@@ -36,3 +36,29 @@ embeddings misread.
 
 Observation: hybrid can underperform its stronger component when the weaker
 one fails. Cross-encoder reranking compensates.
+
+
+
+
+arning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████| 103/103 [00:00<00:00, 2337.38it/s]
+Loading weights: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 346.12it/s]
+Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████| 201/201 [00:00<00:00, 18875.07it/s]
+
+strategy             R@1     R@5     MRR
+----------------------------------------
+bm25                0.65    0.83    0.72
+minilm              0.72    0.93    0.80
+medcpt              0.62    0.87    0.72
+hybrid              0.70    0.88    0.77
+hybrid_rerank       0.92    0.97    0.94
+
+Recall@5 by question type
+strategy           abbrev     drug   natura   specif
+----------------------------------------------------
+bm25                 1.00     1.00     0.61     0.77
+minilm               1.00     0.92     0.89     0.92
+medcpt               0.82     0.92     0.83     0.92
+hybrid               0.94     1.00     0.72     0.92
+hybrid_rerank        1.00     1.00     0.89     1.00
+(venv) PS C:\Users\HARSHINI\medrag\retrieval> 
