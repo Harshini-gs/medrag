@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
+import chromadb
 import streamlit as st
 
 # --------------------------------------------------
@@ -20,7 +21,23 @@ RETRIEVAL_PATH = ROOT_DIR / "retrieval"
 
 sys.path.insert(0, str(RETRIEVAL_PATH))
 
-from retrievers import BM25Retriever
+from retrievers import (
+    BM25Retriever,
+    DenseRetriever,
+    HybridRetriever,
+    RerankedRetriever,
+)
+
+CHROMA_PATH = ROOT_DIR / "chroma_db"
+EVAL_PATH = ROOT_DIR / "data" / "eval_set.json"
+
+STRATEGIES = (
+    ("BM25", "bm25"),
+    ("MiniLM", "minilm"),
+    ("MedCPT", "medcpt"),
+    ("Hybrid", "hybrid"),
+    ("Hybrid + Rerank", "hybrid_rerank"),
+)
 
 
 st.set_page_config(
@@ -32,11 +49,212 @@ st.set_page_config(
 
 
 @st.cache_resource
-def load_retriever():
+def load_bm25_retriever():
     if not DATA_PATH.exists():
         raise FileNotFoundError(f"Corpus not found: {DATA_PATH}")
-
     return BM25Retriever(corpus_path=str(DATA_PATH))
+
+
+@st.cache_resource
+def load_minilm_retriever():
+    return DenseRetriever(
+        "all-MiniLM-L6-v2",
+        "minilm",
+        db_path=str(CHROMA_PATH),
+    )
+
+
+@st.cache_resource
+def load_medcpt_retriever():
+    return DenseRetriever(
+        "ncbi/MedCPT-Article-Encoder",
+        "medcpt",
+        db_path=str(CHROMA_PATH),
+        query_model_name="ncbi/MedCPT-Query-Encoder",
+    )
+
+
+@st.cache_resource
+def load_hybrid_retriever():
+    return HybridRetriever(load_bm25_retriever(), load_medcpt_retriever())
+
+
+@st.cache_resource
+def load_reranked_retriever():
+    return RerankedRetriever(load_hybrid_retriever(), pool=20)
+
+
+@st.cache_data
+def load_evaluation_questions():
+    if not EVAL_PATH.is_file():
+        return [], f"Evaluation dataset not found: {EVAL_PATH}"
+
+    try:
+        with EVAL_PATH.open(encoding="utf-8") as evaluation_file:
+            raw_questions = json.load(evaluation_file)
+    except (OSError, json.JSONDecodeError) as error:
+        return [], f"Could not load evaluation dataset: {error}"
+
+    if not isinstance(raw_questions, list):
+        return [], "Evaluation dataset must contain a list of questions."
+
+    questions = []
+    for entry in raw_questions:
+        if not isinstance(entry, dict):
+            continue
+        qid = entry.get("qid")
+        question = entry.get("question")
+        gold_pmids = entry.get("gold_pmids")
+        if (
+            isinstance(qid, str)
+            and isinstance(question, str)
+            and isinstance(gold_pmids, list)
+            and all(isinstance(pmid, (str, int)) for pmid in gold_pmids)
+        ):
+            questions.append({
+                "qid": qid,
+                "question": question,
+                "gold_pmids": [str(pmid) for pmid in gold_pmids],
+            })
+    return questions, None
+
+
+def detect_strategy_availability():
+    availability = {
+        "BM25": {
+            "available": DATA_PATH.is_file(),
+            "reason": (
+                "" if DATA_PATH.is_file()
+                else f"Corpus not found: {DATA_PATH}"
+            ),
+        },
+        "MiniLM": {"available": False, "reason": ""},
+        "MedCPT": {"available": False, "reason": ""},
+        "Hybrid": {"available": False, "reason": ""},
+        "Hybrid + Rerank": {"available": False, "reason": ""},
+    }
+
+    if not CHROMA_PATH.is_dir():
+        reason = "Chroma index directory is missing."
+        availability["MiniLM"]["reason"] = reason
+        availability["MedCPT"]["reason"] = reason
+    else:
+        try:
+            client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+            collection_names = {
+                collection.name
+                if hasattr(collection, "name")
+                else str(collection)
+                for collection in client.list_collections()
+            }
+            for name in ("MiniLM", "MedCPT"):
+                collection_name = name.casefold()
+                if collection_name in collection_names:
+                    availability[name]["available"] = True
+                else:
+                    availability[name]["reason"] = (
+                        f"The {collection_name} collection is missing."
+                    )
+        except Exception as error:
+            reason = f"Could not inspect Chroma collections: {error}"
+            availability["MiniLM"]["reason"] = reason
+            availability["MedCPT"]["reason"] = reason
+
+    hybrid_available = (
+        availability["BM25"]["available"]
+        and availability["MedCPT"]["available"]
+    )
+    availability["Hybrid"]["available"] = hybrid_available
+    if not hybrid_available:
+        missing = [
+            name for name in ("BM25", "MedCPT")
+            if not availability[name]["available"]
+        ]
+        availability["Hybrid"]["reason"] = (
+            f"Requires available {' and '.join(missing)} retrieval."
+        )
+
+    if not hybrid_available:
+        availability["Hybrid + Rerank"]["reason"] = (
+            "Requires available Hybrid retrieval and an initialized "
+            "cross-encoder."
+        )
+    elif st.session_state.get("reranker_initialization_error"):
+        availability["Hybrid + Rerank"]["reason"] = (
+            "Cross-encoder initialization failed: "
+            f"{st.session_state.reranker_initialization_error}"
+        )
+    elif st.session_state.get("reranker_initialized"):
+        availability["Hybrid + Rerank"]["available"] = True
+    else:
+        availability["Hybrid + Rerank"]["reason"] = (
+            "Cross-encoder availability is checked on the first search."
+        )
+    return availability
+
+
+def strategy_availability_label(strategy_name, availability):
+    status = availability[strategy_name]
+    if status["available"]:
+        return "Available"
+    if (
+        strategy_name == "Hybrid + Rerank"
+        and availability["Hybrid"]["available"]
+        and not st.session_state.get("reranker_initialization_error")
+    ):
+        return "Not verified"
+    return "Unavailable"
+
+
+def populate_evaluation_query():
+    if not st.session_state.get("evaluation_mode"):
+        return
+    selected_qid = st.session_state.get("evaluation_question_id")
+    question = next(
+        (
+            entry["question"]
+            for entry in st.session_state.get("evaluation_questions", [])
+            if entry["qid"] == selected_qid
+        ),
+        None,
+    )
+    if question is not None:
+        st.session_state.research_query = question
+
+
+def open_abstract_dialog(title, pmid, abstract):
+    st.session_state.active_abstract = {
+        "title": title,
+        "pmid": pmid,
+        "abstract": abstract,
+    }
+
+
+def close_abstract_dialog():
+    st.session_state.active_abstract = None
+
+
+@st.dialog("Full abstract", width="large", on_dismiss=close_abstract_dialog)
+def render_abstract_dialog():
+    selected_abstract = st.session_state.get("active_abstract")
+    if not selected_abstract:
+        return
+
+    st.markdown(f"### {html.escape(selected_abstract['title'])}")
+    if selected_abstract["pmid"]:
+        st.caption(f"PMID: {html.escape(selected_abstract['pmid'])}")
+    abstract_html = html.escape(
+        selected_abstract["abstract"] or "No abstract available."
+    ).replace("\n", "<br>")
+    st.markdown(
+        '<div class="abstract-dialog-text">'
+        f'{abstract_html}'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    if st.button("Close", key="close_abstract_dialog"):
+        close_abstract_dialog()
+        st.rerun(scope="app")
 
 
 def decrease_max_results():
@@ -66,9 +284,10 @@ def clear_search_history():
 
 def clear_search_results():
     st.session_state.last_search_query = ""
-    st.session_state.last_search_results = []
+    st.session_state.last_search_results = {}
     st.session_state.last_search_top_k = 0
-    st.session_state.last_search_strategy = "BM25"
+    st.session_state.last_search_gold_pmids = []
+    st.session_state.last_search_eval_qid = ""
 
 
 def add_search_to_history(query):
@@ -83,19 +302,25 @@ def add_search_to_history(query):
     st.session_state.search_history = history[:5]
 
 
-def results_to_csv(results):
+def results_to_csv(results_by_strategy, gold_pmids):
     output = io.StringIO(newline="")
-    fieldnames = ["rank", "pmid", "title", "score", "abstract"]
+    fieldnames = [
+        "strategy", "rank", "pmid", "title", "score", "gold_match", "abstract"
+    ]
     writer = csv.DictWriter(output, fieldnames=fieldnames)
     writer.writeheader()
-    for document in results:
-        writer.writerow({
-            "rank": document.get("rank", ""),
-            "pmid": document.get("pmid", ""),
-            "title": document.get("title", ""),
-            "score": document.get("score", ""),
-            "abstract": document.get("text", ""),
-        })
+    for strategy_name, documents in results_by_strategy.items():
+        for document in documents:
+            pmid = str(document.get("pmid", ""))
+            writer.writerow({
+                "strategy": strategy_name,
+                "rank": document.get("rank", ""),
+                "pmid": pmid,
+                "title": document.get("title", ""),
+                "score": document.get("score", ""),
+                "gold_match": bool(pmid and pmid in gold_pmids),
+                "abstract": document.get("text", ""),
+            })
     return output.getvalue()
 
 
@@ -155,7 +380,21 @@ if "search_history" not in st.session_state:
     st.session_state.search_history = []
 if "max_results" not in st.session_state:
     st.session_state.max_results = 5
-strategy = "BM25"
+if "evaluation_mode" not in st.session_state:
+    st.session_state.evaluation_mode = False
+if "evaluation_question_id" not in st.session_state:
+    st.session_state.evaluation_question_id = ""
+
+evaluation_questions, evaluation_error = load_evaluation_questions()
+st.session_state.evaluation_questions = evaluation_questions
+if (
+    evaluation_questions
+    and st.session_state.evaluation_question_id
+    not in {entry["qid"] for entry in evaluation_questions}
+):
+    st.session_state.evaluation_question_id = evaluation_questions[0]["qid"]
+
+availability = detect_strategy_availability()
 
 
 # --------------------------------------------------
@@ -470,11 +709,11 @@ html, body, [class*="css"] {
     background: #FFFFFF !important;
     border: 1px solid var(--border) !important;
     border-radius: 9px !important;
-    padding: 13px 15px 11px !important;
+    padding: 12px 13px !important;
 }
 
 [class*="st-key-result_card_"] [data-testid="stVerticalBlock"] {
-    gap: 0.45rem;
+    gap: 0.35rem;
 }
 
 [class*="st-key-result_card_"] [data-testid="stMarkdownContainer"] p {
@@ -506,13 +745,67 @@ html, body, [class*="css"] {
 
 .result-title {
     color: var(--text);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 650;
-    line-height: 1.45;
-    margin: 0 0 7px;
+    line-height: 1.4;
+    margin: 0 0 5px;
     overflow-wrap: anywhere;
     word-break: normal;
     hyphens: auto;
+}
+
+.abstract-preview {
+    color: #526174;
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    margin: 2px 0;
+}
+
+.abstract-dialog-text {
+    max-height: 62vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+[data-testid="stModal"] > div {
+    width: 90vw !important;
+    max-width: 90vw !important;
+}
+
+[data-testid="stDialog"] {
+    width: 90vw !important;
+    max-width: 1200px !important;
+}
+
+[data-testid="stModal"] [data-testid="stDialog"] {
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.stTabs [data-baseweb="tab"] {
+    min-height: 42px;
+    padding: 0 13px;
+    color: #425166;
+    font-size: 13px;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--teal) !important;
 }
 
 .result-metadata {
@@ -660,13 +953,28 @@ with st.sidebar:
     st.markdown("### Search configuration")
 
     st.markdown(
-        '<div class="max-results-label">Retrieval method</div>'
-        '<div class="retrieval-method">'
-        '<span class="retrieval-method-name">BM25</span>'
-        '<span class="retrieval-method-status">Available</span>'
-        '</div>',
+        '<div class="max-results-label">Retrieval strategies</div>',
         unsafe_allow_html=True,
     )
+    for strategy_name, _ in STRATEGIES:
+        strategy_status = availability[strategy_name]
+        status_text = strategy_availability_label(
+            strategy_name, availability
+        )
+        status_color = (
+            "#54C5A6" if status_text == "Available" else "#D5A34B"
+        )
+        st.markdown(
+            '<div class="retrieval-method" style="margin-bottom:6px;">'
+            f'<span class="retrieval-method-name">'
+            f'{html.escape(strategy_name)}</span>'
+            f'<span class="retrieval-method-status" '
+            f'style="color:{status_color};">{status_text}</span>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+        if not strategy_status["available"]:
+            st.caption(strategy_status["reason"])
 
     st.markdown(
         '<div class="max-results-label">Maximum results</div>',
@@ -717,18 +1025,18 @@ with st.sidebar:
 
     st.markdown("### System status")
 
-    st.markdown("""
-    <div style="font-size:13px;line-height:2.3;">
-        <div><span style="color:#54C5A6;">●</span>
-        &nbsp; BM25 retrieval available</div>
-        <div><span style="color:#D5A34B;">●</span>
-        &nbsp; MiniLM index pending</div>
-        <div><span style="color:#D5A34B;">●</span>
-        &nbsp; MedCPT index pending</div>
-        <div><span style="color:#D5A34B;">●</span>
-        &nbsp; Hybrid retrieval pending</div>
-    </div>
-    """, unsafe_allow_html=True)
+    for strategy_name, _ in STRATEGIES:
+        status = availability[strategy_name]
+        status_text = strategy_availability_label(
+            strategy_name, availability
+        ).casefold()
+        status_color = "#54C5A6" if status["available"] else "#D5A34B"
+        st.markdown(
+            f'<div style="font-size:12px;line-height:2;">'
+            f'<span style="color:{status_color};">●</span> '
+            f'&nbsp; {html.escape(strategy_name)} {status_text}</div>',
+            unsafe_allow_html=True,
+        )
 
     st.divider()
 
@@ -769,6 +1077,36 @@ st.markdown(
 # Search form
 # --------------------------------------------------
 
+st.markdown(
+    '<div class="section-heading">Optional evaluation</div>',
+    unsafe_allow_html=True,
+)
+if evaluation_error:
+    st.warning(evaluation_error)
+elif not evaluation_questions:
+    st.info("The evaluation dataset contains no valid questions.")
+
+st.checkbox(
+    "Evaluation mode",
+    key="evaluation_mode",
+    disabled=not evaluation_questions,
+    on_change=populate_evaluation_query,
+    help="Select a dataset question and optionally compare its Gold PMID(s).",
+)
+if st.session_state.evaluation_mode and evaluation_questions:
+    question_by_id = {
+        entry["qid"]: entry for entry in evaluation_questions
+    }
+    st.selectbox(
+        "Evaluation question",
+        options=list(question_by_id),
+        format_func=lambda qid: (
+            f'{qid}: {question_by_id[qid]["question"]}'
+        ),
+        key="evaluation_question_id",
+        on_change=populate_evaluation_query,
+    )
+
 with st.form("research_search", border=False):
     query = st.text_input(
         "Research question",
@@ -788,11 +1126,15 @@ with st.form("research_search", border=False):
 if "last_search_query" not in st.session_state:
     st.session_state.last_search_query = ""
 if "last_search_results" not in st.session_state:
-    st.session_state.last_search_results = []
+    st.session_state.last_search_results = {}
+if "last_search_errors" not in st.session_state:
+    st.session_state.last_search_errors = {}
 if "last_search_top_k" not in st.session_state:
     st.session_state.last_search_top_k = 0
-if "last_search_strategy" not in st.session_state:
-    st.session_state.last_search_strategy = "BM25"
+if "last_search_gold_pmids" not in st.session_state:
+    st.session_state.last_search_gold_pmids = []
+if "last_search_eval_qid" not in st.session_state:
+    st.session_state.last_search_eval_qid = ""
 
 pending_history_search = st.session_state.pop("pending_history_search", None)
 search_requested = submitted or pending_history_search is not None
@@ -808,21 +1150,75 @@ if search_requested:
 
     else:
         add_search_to_history(search_query)
-        try:
-            with st.spinner("Searching the PubMed abstract corpus..."):
-                retriever = load_retriever()
-                results = retriever.retrieve(search_query, top_k)
+        retriever_loaders = {
+            "BM25": load_bm25_retriever,
+            "MiniLM": load_minilm_retriever,
+            "MedCPT": load_medcpt_retriever,
+            "Hybrid": load_hybrid_retriever,
+            "Hybrid + Rerank": load_reranked_retriever,
+        }
+        results_by_strategy = {}
+        errors_by_strategy = {}
 
-            st.session_state.last_search_query = search_query
-            st.session_state.last_search_results = results
-            st.session_state.last_search_top_k = top_k
-            st.session_state.last_search_strategy = strategy
+        selected_evaluation = next(
+            (
+                entry for entry in evaluation_questions
+                if entry["qid"]
+                == st.session_state.get("evaluation_question_id")
+            ),
+            None,
+        )
+        gold_pmids = []
+        eval_qid = ""
+        if (
+            st.session_state.evaluation_mode
+            and selected_evaluation
+            and selected_evaluation["question"] == search_query
+        ):
+            gold_pmids = selected_evaluation["gold_pmids"]
+            eval_qid = selected_evaluation["qid"]
 
-        except Exception as error:
-            st.error(
-                "Search failed. Please check the corpus and retrieval setup."
-            )
-            st.exception(error)
+        for strategy_name, _ in STRATEGIES:
+            strategy_status = availability[strategy_name]
+            if strategy_name == "Hybrid + Rerank":
+                can_attempt_reranker = (
+                    availability["Hybrid"]["available"]
+                    and not st.session_state.get(
+                        "reranker_initialization_error"
+                    )
+                )
+                if not can_attempt_reranker:
+                    continue
+            elif not strategy_status["available"]:
+                continue
+
+            try:
+                with st.spinner(
+                    f"Initializing and searching {strategy_name}..."
+                ):
+                    retriever = retriever_loaders[strategy_name]()
+                    strategy_results = retriever.retrieve(search_query, top_k)
+                results_by_strategy[strategy_name] = strategy_results
+                if strategy_name == "Hybrid + Rerank":
+                    st.session_state.reranker_initialized = True
+                    st.session_state.pop(
+                        "reranker_initialization_error", None
+                    )
+            except Exception as error:
+                errors_by_strategy[strategy_name] = str(error)
+                if strategy_name == "Hybrid + Rerank":
+                    st.session_state.reranker_initialized = False
+                    st.session_state.reranker_initialization_error = str(
+                        error
+                    )
+
+        st.session_state.last_search_query = search_query
+        st.session_state.last_search_results = results_by_strategy
+        st.session_state.last_search_errors = errors_by_strategy
+        st.session_state.last_search_top_k = top_k
+        st.session_state.last_search_gold_pmids = gold_pmids
+        st.session_state.last_search_eval_qid = eval_qid
+        st.session_state.reveal_gold_pmids = False
 
 with history_container:
     st.markdown("### Recent searches")
@@ -880,28 +1276,43 @@ with history_container:
 
 if st.session_state.last_search_query:
     st.markdown(
-        '<div class="section-heading">Retrieved publications</div>',
+        '<div class="section-heading">Retrieval comparison</div>',
         unsafe_allow_html=True,
     )
 
     st.markdown(
         '<div class="section-description">'
-        'Ranked results from the selected retrieval method.'
+        'Each available strategy uses the same query and requested result count.'
         '</div>',
         unsafe_allow_html=True,
     )
 
     st.text(f"Search: {st.session_state.last_search_query}")
-    results = st.session_state.last_search_results
+    results_by_strategy = st.session_state.last_search_results
+    errors_by_strategy = st.session_state.last_search_errors
+    gold_pmids = set(st.session_state.last_search_gold_pmids)
+
+    if st.session_state.last_search_eval_qid:
+        st.caption(
+            f'Evaluation question: {st.session_state.last_search_eval_qid}. '
+            "Retrieved documents matching Gold PMIDs are labeled."
+        )
+        st.checkbox(
+            "Reveal Gold PMID(s)",
+            key="reveal_gold_pmids",
+        )
+        if st.session_state.reveal_gold_pmids:
+            st.info("Gold PMID(s): " + ", ".join(sorted(gold_pmids)))
+
     action_column, clear_column, _ = st.columns([1, 1, 5], gap="small")
     with action_column:
         st.download_button(
             "Export CSV",
-            data=results_to_csv(results),
+            data=results_to_csv(results_by_strategy, gold_pmids),
             file_name="medrag_search_results.csv",
             mime="text/csv",
             key="export_search_results",
-            disabled=not results,
+            disabled=not any(results_by_strategy.values()),
             use_container_width=True,
         )
     with clear_column:
@@ -912,88 +1323,142 @@ if st.session_state.last_search_query:
             use_container_width=True,
         )
 
-    if results:
-        st.caption(
-            f"{len(results)} results returned  |  "
-            f"Method: {st.session_state.last_search_strategy}  |  "
-            f"Maximum results: {st.session_state.last_search_top_k}"
-        )
+    if not results_by_strategy and not errors_by_strategy:
+        st.info("No retrieval strategies are currently available.")
 
-        for result_index, document in enumerate(results):
-            title_value = str(
-                document.get("title") or "Untitled publication"
+    strategy_tabs = st.tabs([strategy_name for strategy_name, _ in STRATEGIES])
+    for (strategy_name, _), strategy_tab in zip(STRATEGIES, strategy_tabs):
+        with strategy_tab:
+            status_label = strategy_availability_label(
+                strategy_name, availability
             )
-            pmid_value = str(document.get("pmid") or "")
-            pmid_display = pmid_value or "Unavailable"
-            rank_value = str(document.get("rank", "-"))
-            score = float(document.get("score", 0.0))
-            abstract = str(document.get("text") or "")
-            result_key = hashlib.sha256(
-                f"{result_index}:{pmid_value}".encode("utf-8")
-            ).hexdigest()
+            st.markdown(f"#### {status_label}")
 
-            with st.container(
-                key=f"result_card_{result_key}",
-                border=True,
+            if strategy_name in errors_by_strategy:
+                st.error(
+                    f"Search failed for {strategy_name}: "
+                    f"{errors_by_strategy[strategy_name]}"
+                )
+                continue
+
+            strategy_status = availability[strategy_name]
+            if (
+                strategy_name == "Hybrid + Rerank"
+                and strategy_name not in results_by_strategy
+                and not strategy_status["available"]
             ):
-                st.markdown(
-                    f"""
-                    <div class="result-topline">
-                        <span class="result-rank">
-                            RESULT {html.escape(rank_value)}
-                        </span>
-                    </div>
-                    <div class="result-title">
-                        {html.escape(title_value)}
-                    </div>
-                    <div class="result-metadata">
-                        <span class="result-pmid">
-                            PMID: {html.escape(pmid_display)}
-                        </span>
-                        <span class="result-score">
-                            BM25 score: {score:.4f}
-                        </span>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+                st.info(strategy_status["reason"])
+                continue
+            if (
+                not strategy_status["available"]
+                and strategy_name not in results_by_strategy
+            ):
+                st.info(strategy_status["reason"])
+                continue
 
-                copy_column, pubmed_column, _ = st.columns(
-                    [1.4, 1.8, 5],
-                    gap="small",
-                )
-                with copy_column:
-                    if pmid_value:
-                        st.html(
-                            copy_pmid_control(pmid_value, result_key),
-                            unsafe_allow_javascript=True,
-                        )
-                    else:
-                        st.caption("PMID unavailable")
-                with pubmed_column:
-                    if pmid_value:
-                        st.link_button(
-                            "Open in PubMed",
-                            f"https://pubmed.ncbi.nlm.nih.gov/"
-                            f"{quote(pmid_value, safe='')}/",
-                            key=f"pubmed_link_{result_key}",
-                            type="secondary",
-                            use_container_width=True,
-                        )
+            documents = results_by_strategy.get(strategy_name, [])
+            if not documents:
+                st.info("No publications were returned.")
+                continue
 
-                with st.expander(
-                    "Full abstract",
-                    key=f"abstract_{result_key}",
+            for row_start in range(0, len(documents), 2):
+                result_columns = st.columns(2, gap="medium")
+                for column_index, result_index in enumerate(
+                    range(row_start, min(row_start + 2, len(documents)))
                 ):
-                    st.text(abstract or "No abstract available.")
+                    document = documents[result_index]
+                    title_value = str(
+                        document.get("title") or "Untitled publication"
+                    )
+                    pmid_value = str(document.get("pmid") or "")
+                    pmid_display = pmid_value or "Unavailable"
+                    rank_value = str(document.get("rank", "-"))
+                    try:
+                        score = float(document.get("score", 0.0))
+                        score_display = f"{score:.4f}"
+                    except (TypeError, ValueError):
+                        score_display = "Unavailable"
+                    abstract = str(document.get("text") or "")
+                    preview = abstract[:240].strip()
+                    if len(abstract) > 240:
+                        preview += "..."
+                    is_gold_match = bool(
+                        pmid_value and pmid_value in gold_pmids
+                    )
+                    result_key = hashlib.sha256(
+                        f"{strategy_name}:{result_index}:{pmid_value}".encode(
+                            "utf-8"
+                        )
+                    ).hexdigest()
 
-        st.caption(
-            "BM25 scores are retrieval scores used to rank text matches. "
-            "They are not clinical confidence, evidence grades, "
-            "or measures of correctness."
-        )
-    else:
-        st.info("No publications were returned for this search.")
+                    with result_columns[column_index]:
+                        with st.container(
+                            key=f"result_card_{result_key}",
+                            border=True,
+                        ):
+                            st.markdown(
+                                f"""
+                                <div class="result-topline">
+                                    <span class="result-rank">
+                                        RESULT {html.escape(rank_value)}
+                                    </span>
+                                </div>
+                                <div class="result-title">
+                                    {html.escape(title_value)}
+                                </div>
+                                <div class="result-metadata">
+                                    <span class="result-pmid">
+                                        PMID: {html.escape(pmid_display)}
+                                    </span>
+                                    <span class="result-score">
+                                        Score: {score_display}
+                                    </span>
+                                </div>
+                                <div class="abstract-preview">
+                                    {html.escape(preview or "No abstract available.")}
+                                </div>
+                                """,
+                                unsafe_allow_html=True,
+                            )
+                            if is_gold_match:
+                                st.success("Gold PMID match")
+
+                            if pmid_value:
+                                pubmed_column, copy_column = st.columns(
+                                    2, gap="small"
+                                )
+                                with pubmed_column:
+                                    st.link_button(
+                                        "Open in PubMed",
+                                        f"https://pubmed.ncbi.nlm.nih.gov/"
+                                        f"{quote(pmid_value, safe='')}/",
+                                        key=f"pubmed_link_{result_key}",
+                                        type="secondary",
+                                        use_container_width=True,
+                                    )
+                                with copy_column:
+                                    st.html(
+                                        copy_pmid_control(
+                                            pmid_value, result_key
+                                        ),
+                                        unsafe_allow_javascript=True,
+                                    )
+                            else:
+                                st.caption("PMID unavailable")
+
+                            st.button(
+                                "Read full abstract",
+                                key=f"read_abstract_{result_key}",
+                                on_click=open_abstract_dialog,
+                                args=(title_value, pmid_value, abstract),
+                                use_container_width=True,
+                                disabled=not abstract,
+                            )
+
+    st.caption(
+        "Scores are strategy-specific ranking values. They are not clinical "
+        "confidence, evidence grades, or measures of correctness."
+    )
 else:
     st.markdown(
         '<div class="section-heading">No current results</div>',
@@ -1007,6 +1472,9 @@ else:
         '</div>',
         unsafe_allow_html=True,
     )
+
+if st.session_state.get("active_abstract"):
+    render_abstract_dialog()
 
 
 # --------------------------------------------------
