@@ -1,0 +1,301 @@
+qid,question,type,strategy,gold_pmids,retrieved_pmids,recall1,recall5,reciprocal_rank,latency_s
+q001,CMD effect on MS disease activity,abbreviation,bm25,42721850,42721850|42731377|42763190|42675101|42630147,1,1,1.0,0.0058
+q002,dupilumab response severe asthma microbiome,drug,bm25,42773061,42697277|42745001|42621786|42773061|42613688,0,1,0.25,0.0034
+q003,Why do existing genotype imputation panels perform poorly for Pacific Islander populations?,natural,bm25,42754676,42754676|42758720|42774911|42765744|42772347,1,1,1.0,0.0088
+q004,How does the way patients reinterpret their own health affect quality-of-life measurement after kidney transplantation?,specific,bm25,42766229,42642957|42734195|42771875|42742307|42766229,0,1,0.2,0.0104
+q005,TBI outcomes frailty older adults,abbreviation,bm25,42775045,42605666|42775045|42758548|42760017|42756623,0,1,0.5,0.0032
+q006,semaglutide gynecological adverse effects,drug,bm25,42751094,42751094|42718474|42730115|42610271|42766517,1,1,1.0,0.0029
+q007,What neurological emergency can follow eclampsia and how does it typically present?,natural,bm25,42757081,42750675|42757081|42736389|42596590|42772347,0,1,0.5,0.0077
+q008,Could obesity and diabetes medications help with chronic inflammatory skin conditions?,natural,bm25,42728528,42741157|42766184|42727867|42764157|42690609,0,0,0.0,0.0071
+q009,Do women have worse recovery and survival than men after high-risk cardiac surgery?,specific,bm25,42622119,42622119|42730743|42740813|42751780|42637001,1,1,1.0,0.0085
+q010,CKD renal lipid accumulation mechanism,abbreviation,bm25,42775821,42775821|42754265|42751008|42773333|42737421,1,1,1.0,0.0038
+q011,How does rising ambient temperature threaten kidney health?,natural,bm25,42749859,42748031|42661937|42747574|42749859|42776649,0,1,0.25,0.0056
+q012,SGHS eGFRcys eGFRcr ratio DKD outcomes,abbreviation,bm25,42754334,42754334|42761225|42739170|42745596|42774290,1,1,1.0,0.0048
+q013,SGLT2 inhibitor effects on hemoglobin and bone turnover,drug,bm25,42754980,42754980|42765812|42712722|42761110|42742671,1,1,1.0,0.0065
+q014,What liver-secreted proteins connect fatty liver disease with type 2 diabetes?,specific,bm25,42737812,42730872|42737722|42742080|42755124|42746420,0,0,0.0,0.0075
+q015,DFU antibiotic prescribing drug interactions,abbreviation,bm25,42740730,42740730|42760898|42772884|42656672|42755618,1,1,1.0,0.0044
+q016,Why do older patients from minority backgrounds use blood pressure monitoring gadgets less often?,natural,bm25,42713576,42713576|42722229|42778206|42773251|42764987,1,1,1.0,0.0093
+q017,How should clinicians decide whether to admit a patient with a skin infection?,natural,bm25,42759235,42736799|42725193|42623175|42746449|42745822,0,0,0.0,0.0089
+q018,short chain fatty acids bile acids host metabolism signaling,drug,bm25,42706976,42706976|42707375|42726468|42770355|42676332,1,1,1.0,0.0075
+q019,What grading system combines nasal cytology with comorbidities in nasal polyp disease?,specific,bm25,42587833,42587833|42647052|42612655|42733480|42589941,1,1,1.0,0.0101
+q020,Can engineered living tissue and soft robotics replace dialysis?,natural,bm25,42764249,42764249|42723299|42654062|42675035|42700093,1,1,1.0,0.0064
+q021,When during pregnancy do the earliest molecular signs of pre-eclampsia appear in maternal blood?,specific,bm25,42762647,42723444|42762647|42776108|42755259|42736572,0,1,0.5,0.0115
+q022,ARI hospital admissions viral co-infection air quality,abbreviation,bm25,42747984,42747984|42569759|42612667|42735008|42675131,1,1,1.0,0.0056
+q023,MINT trial recurrent MI troponin review,abbreviation,bm25,42571785,42571785|42653098|42621672|42735223|42667602,1,1,1.0,0.0058
+q024,Does combining traditional Chinese exercise with weight training lower heart and metabolic risk in older diabetics?,natural,bm25,42723826,42723826|42778091|42701605|42712444|42731993,1,1,1.0,0.0123
+q025,How well is stroke cause investigation documented in low-resource African hospitals?,natural,bm25,42710329,42770927|42766287|42767897|42710329|42758720,0,1,0.25,0.0085
+q026,prolonged air leak pleural effusion after lung resection risk factors,specific,bm25,42735008,42735008|42760719|42771830|42774479|42729291,1,1,1.0,0.0073
+q027,COPD airflow obstruction severity AMI five year mortality,abbreviation,bm25,42646620,42646620|42776696|42605492|42699708|42687148,1,1,1.0,0.0054
+q028,testosterone cypionate versus dexamethasone equine asthma,drug,bm25,42702362,42702362|42774533|42749053|42653851|42712413,1,1,1.0,0.0037
+q029,What is the quality of evidence for traditional herbal remedies added to standard asthma treatment?,natural,bm25,42759678,42582728|42661321|42665169|42719728|42582064,0,0,0.0,0.0143
+q030,How do researchers measure whether patients in Africa take their long-term medicines as prescribed?,natural,bm25,42749368,42645867|42578041|42763494|42722229|42769995,0,0,0.0,0.0104
+q031,Why can a repaired heart shunt still progress to pulmonary vascular disease decades later at altitude?,natural,bm25,42763416,42711802|42774527|42758371|42763416|42763816,0,1,0.25,0.0132
+q032,PGL catecholamine induced cardiomyopathy DCM phenotype,abbreviation,bm25,42733268,42733268|42758342|42764829|42634888|42738796,1,1,1.0,0.0051
+q033,GLP-1RA dual agonist weight loss heterogeneity meta-regression,drug,bm25,42733128,42733128|42706128|42722378|42700085|42723833,1,1,1.0,0.0049
+q034,COPD incident atrial fibrillation kidney disease meta-analysis,abbreviation,bm25,42602993,42602993|42754076|42717190|42700963|42751929,1,1,1.0,0.005
+q035,Why can't the tiered hospital network model used for stroke be applied directly to cardiogenic shock?,specific,bm25,42743341,42743341|42778052|42768849|42743346|42723850,1,1,1.0,0.0108
+q036,NSTEMI invasive versus conservative strategy patients over 75,abbreviation,bm25,42640250,42640250|42712246|42554061|42658178|42567766,1,1,1.0,0.0058
+q037,Which interventions rank highest for stopping prediabetes becoming diabetes?,specific,bm25,42711998,42711998|42771870|42748282|42768195|42757205,1,1,1.0,0.0066
+q038,semaglutide SELECT trial MACE reduction mediated by thromboinflammation,drug,bm25,42738873,42610271|42738873|42557601|42718474|42768825,0,1,0.5,0.0061
+q039,exendin-4 Gila monster venom origin of diabetes drugs,drug,bm25,42749027,42749027|42766134|42704504|42768195|42609023,1,1,1.0,0.0082
+q040,GLP-1 RA mild cognitive impairment progression to dementia target trial emulation,drug,bm25,42769274,42769274|42762166|42717332|42766134|42733779,1,1,1.0,0.009
+q041,How was a consistent physiotherapy assessment for children with breathing problems rolled out across a national health service?,natural,bm25,42770384,42770384|42675482|42698168|42607398|42587564,1,1,1.0,0.0153
+q042,ribupatide HRS9531 dual agonist single and multiple ascending dose,drug,bm25,42764407,42764407|42712041|42700085|42767573|42756500,1,1,1.0,0.0087
+q043,REPRIEVE baseline HTN prevalence MACE people with HIV,abbreviation,bm25,42699213,42699213|42726776|42774651|42731860|42710522,1,1,1.0,0.0078
+q044,LVT despite DOAC therapy in HFrEF anticoagulation duration,abbreviation,bm25,42633126,42633126|42556443|42739523|42671745|42757205,1,1,1.0,0.0131
+q045,Do patients on newer injectable asthma drugs actually breathe better than those on standard inhalers?,natural,bm25,42763757,42704504|42614796|42645350|42683255|42665599,0,0,0.0,0.0238
+q046,Can automated reminders through a patient portal improve routine monitoring in type 2 diabetes?,natural,bm25,42771875,42771875|42713387|42761014|42759973|42722353,1,1,1.0,0.0187
+q047,What does a feasible exercise programme for older people with high blood pressure in the countryside look like?,specific,bm25,42773923,42778091|42756978|42731993|42698473|42723826,0,0,0.0,0.0143
+q048,bivalirudin versus heparin bleeding risk primary PCI STEMI,drug,bm25,42663356,42663356|42744843|42632553|42619454|42765781,1,1,1.0,0.0061
+q049,Can someone who had a kidney transplant years ago still be weaned off lifelong immunosuppression?,specific,bm25,42763042,42763042|42699687|42759614|42741106|42736069,1,1,1.0,0.0087
+q050,stress perfusion CMR ruling out left main and multivessel disease SPINS cohort,specific,bm25,42622598,42622598|42675101|42745232|42766143|42726643,1,1,1.0,0.0072
+q051,Which scan is best at spotting a clot in the heart after a heart attack?,natural,bm25,42671745,42576979|42725223|42710360|42730023|42767321,0,0,0.0,0.0091
+q052,Does the male sex hormone speed up kidney function decline with age?,natural,bm25,42749053,42739022|42746242|42749053|42714424|42739991,0,1,0.333333,0.0079
+q053,PCOS renamed PMOS nosology implications,abbreviation,bm25,42550941,42550941|42727321|42749129|42701559|42766473,1,1,1.0,0.0032
+q054,What is known about dental and mouth problems in people with failing kidneys?,natural,bm25,42752066,42749859|42772347|42730115|42720139|42675482,0,0,0.0,0.009
+q055,BPA exposure gut-kidney axis CKD network toxicology,abbreviation,bm25,42771980,42771980|42768849|42766133|42737782|42760653,1,1,1.0,0.0041
+q056,SGLT2 inhibitors after acute MI benefit beyond diabetic patients,drug,bm25,42659939,42659939|42769931|42744984|42741732|42739811,1,1,1.0,0.0054
+q057,stress hyperglycemia ratio prognosis PCI dose-response,specific,bm25,42674805,42674805|42567766|42716472|42609313|42724342,1,1,1.0,0.0037
+q058,PFO antebrachial vein thrombosis recurrent coronary thrombosis STEMI case,abbreviation,bm25,42609934,42769713|42609934|42712947|42725229|42679139,0,1,0.5,0.0056
+q059,CRRT dose and circuit anticoagulation in cirrhosis ACLF registries,abbreviation,bm25,42752385,42752385|42739523|42739509|42761014|42717391,1,1,1.0,0.0062
+q060,Which biologic should be chosen for severe asthma driven by type 2 inflammation?,specific,bm25,42751837,42707946|42652058|42638984|42576943|42707785,0,0,0.0,0.0087
+q001,CMD effect on MS disease activity,abbreviation,minilm,42721850,42721850|42731377|42763190|42747555|42688580,1,1,1.0,0.1661
+q002,dupilumab response severe asthma microbiome,drug,minilm,42773061,42621786|42745001|42652833|42773061|42697277,0,1,0.25,0.0195
+q003,Why do existing genotype imputation panels perform poorly for Pacific Islander populations?,natural,minilm,42754676,42754676|42761223|42622227|42771571|42711508,1,1,1.0,0.0161
+q004,How does the way patients reinterpret their own health affect quality-of-life measurement after kidney transplantation?,specific,minilm,42766229,42766229|42736930|42736069|42742309|42736942,1,1,1.0,0.014
+q005,TBI outcomes frailty older adults,abbreviation,minilm,42775045,42775045|42756623|42605666|42760017|42760022,1,1,1.0,0.0131
+q006,semaglutide gynecological adverse effects,drug,minilm,42751094,42751094|42730115|42757217|42768825|42718474,1,1,1.0,0.016
+q007,What neurological emergency can follow eclampsia and how does it typically present?,natural,minilm,42757081,42750675|42757081|42719660|42759740|42733499,0,1,0.5,0.0138
+q008,Could obesity and diabetes medications help with chronic inflammatory skin conditions?,natural,minilm,42728528,42741157|42728528|42727867|42739705|42761689,0,1,0.5,0.0132
+q009,Do women have worse recovery and survival than men after high-risk cardiac surgery?,specific,minilm,42622119,42622119|42730743|42568480|42774527|42637001,1,1,1.0,0.0142
+q010,CKD renal lipid accumulation mechanism,abbreviation,minilm,42775821,42775821|42735608|42759757|42747780|42770368,1,1,1.0,0.0143
+q011,How does rising ambient temperature threaten kidney health?,natural,minilm,42749859,42748031|42749859|42747574|42772347|42771569,0,1,0.5,0.0178
+q012,SGHS eGFRcys eGFRcr ratio DKD outcomes,abbreviation,minilm,42754334,42754334|42777951|42765874|42731581|42765280,1,1,1.0,0.0913
+q013,SGLT2 inhibitor effects on hemoglobin and bone turnover,drug,minilm,42754980,42754980|42742671|42744984|42765812|42766517,1,1,1.0,0.0258
+q014,What liver-secreted proteins connect fatty liver disease with type 2 diabetes?,specific,minilm,42737812,42737812|42737722|42712377|42730872|42777698,1,1,1.0,0.0195
+q015,DFU antibiotic prescribing drug interactions,abbreviation,minilm,42740730,42740730|42706976|42772884|42726468|42761811,1,1,1.0,0.0162
+q016,Why do older patients from minority backgrounds use blood pressure monitoring gadgets less often?,natural,minilm,42713576,42722229|42778296|42775845|42714818|42762427,0,0,0.0,0.018
+q017,How should clinicians decide whether to admit a patient with a skin infection?,natural,minilm,42759235,42759235|42764157|42776649|42742931|42728527,1,1,1.0,0.0146
+q018,short chain fatty acids bile acids host metabolism signaling,drug,minilm,42706976,42707375|42706976|42737421|42750461|42772825,0,1,0.5,0.0149
+q019,What grading system combines nasal cytology with comorbidities in nasal polyp disease?,specific,minilm,42587833,42587833|42599678|42733480|42716513|42682950,1,1,1.0,0.0159
+q020,Can engineered living tissue and soft robotics replace dialysis?,natural,minilm,42764249,42764249|42761881|42755257|42760520|42765170,1,1,1.0,0.013
+q021,When during pregnancy do the earliest molecular signs of pre-eclampsia appear in maternal blood?,specific,minilm,42762647,42759740|42735512|42719660|42757081|42750675,0,0,0.0,0.0155
+q022,ARI hospital admissions viral co-infection air quality,abbreviation,minilm,42747984,42747984|42753720|42750430|42704013|42778325,1,1,1.0,0.0174
+q023,MINT trial recurrent MI troponin review,abbreviation,minilm,42571785,42571785|42722541|42592246|42620386|42621672,1,1,1.0,0.0168
+q024,Does combining traditional Chinese exercise with weight training lower heart and metabolic risk in older diabetics?,natural,minilm,42723826,42723826|42713583|42709983|42736402|42701605,1,1,1.0,0.018
+q025,How well is stroke cause investigation documented in low-resource African hospitals?,natural,minilm,42710329,42710329|42777185|42757934|42759657|42767254,1,1,1.0,0.0178
+q026,prolonged air leak pleural effusion after lung resection risk factors,specific,minilm,42735008,42735008|42774479|42646620|42620471|42778325,1,1,1.0,0.0165
+q027,COPD airflow obstruction severity AMI five year mortality,abbreviation,minilm,42646620,42646620|42699708|42765005|42776696|42602993,1,1,1.0,0.0179
+q028,testosterone cypionate versus dexamethasone equine asthma,drug,minilm,42702362,42702362|42632928|42741441|42660368|42644543,1,1,1.0,0.0167
+q029,What is the quality of evidence for traditional herbal remedies added to standard asthma treatment?,natural,minilm,42759678,42759678|42582728|42751698|42653115|42597501,1,1,1.0,0.0161
+q030,How do researchers measure whether patients in Africa take their long-term medicines as prescribed?,natural,minilm,42749368,42749368|42772884|42724767|42730947|42767628,1,1,1.0,0.0132
+q031,Why can a repaired heart shunt still progress to pulmonary vascular disease decades later at altitude?,natural,minilm,42763416,42698473|42763416|42713201|42720540|42758371,0,1,0.5,0.0179
+q032,PGL catecholamine induced cardiomyopathy DCM phenotype,abbreviation,minilm,42733268,42733268|42712920|42743103|42734425|42738796,1,1,1.0,0.0187
+q033,GLP-1RA dual agonist weight loss heterogeneity meta-regression,drug,minilm,42733128,42733128|42730869|42700367|42706128|42742590,1,1,1.0,0.017
+q034,COPD incident atrial fibrillation kidney disease meta-analysis,abbreviation,minilm,42602993,42602993|42646620|42720540|42716548|42699708,1,1,1.0,0.0205
+q035,Why can't the tiered hospital network model used for stroke be applied directly to cardiogenic shock?,specific,minilm,42743341,42743341|42743346|42743339|42622204|42743344,1,1,1.0,0.0165
+q036,NSTEMI invasive versus conservative strategy patients over 75,abbreviation,minilm,42640250,42640250|42712246|42731862|42765399|42749329,1,1,1.0,0.0139
+q037,Which interventions rank highest for stopping prediabetes becoming diabetes?,specific,minilm,42711998,42711998|42736402|42771870|42731839|42703432,1,1,1.0,0.0118
+q038,semaglutide SELECT trial MACE reduction mediated by thromboinflammation,drug,minilm,42738873,42738873|42757217|42622213|42610271|42765401,1,1,1.0,0.0142
+q039,exendin-4 Gila monster venom origin of diabetes drugs,drug,minilm,42749027,42749027|42725589|42706585|42714203|42729683,1,1,1.0,0.0121
+q040,GLP-1 RA mild cognitive impairment progression to dementia target trial emulation,drug,minilm,42769274,42769274|42762166|42706128|42733779|42730869,1,1,1.0,0.0154
+q041,How was a consistent physiotherapy assessment for children with breathing problems rolled out across a national health service?,natural,minilm,42770384,42770384|42646841|42634896|42602550|42736389,1,1,1.0,0.014
+q042,ribupatide HRS9531 dual agonist single and multiple ascending dose,drug,minilm,42764407,42764407|42750550|42730175|42712041|42572934,1,1,1.0,0.0156
+q043,REPRIEVE baseline HTN prevalence MACE people with HIV,abbreviation,minilm,42699213,42764545|42720139|42726776|42699213|42699063,0,1,0.25,0.014
+q044,LVT despite DOAC therapy in HFrEF anticoagulation duration,abbreviation,minilm,42633126,42716680|42648356|42574730|42556443|42633126,0,1,0.2,0.0158
+q045,Do patients on newer injectable asthma drugs actually breathe better than those on standard inhalers?,natural,minilm,42763757,42767801|42688694|42741620|42654454|42618555,0,0,0.0,0.0149
+q046,Can automated reminders through a patient portal improve routine monitoring in type 2 diabetes?,natural,minilm,42771875,42771875|42731839|42700349|42751409|42744531,1,1,1.0,0.0167
+q047,What does a feasible exercise programme for older people with high blood pressure in the countryside look like?,specific,minilm,42773923,42778091|42773923|42731993|42740891|42722229,0,1,0.5,0.0501
+q048,bivalirudin versus heparin bleeding risk primary PCI STEMI,drug,minilm,42663356,42663356|42632553|42712246|42743619|42761112,1,1,1.0,0.0162
+q049,Can someone who had a kidney transplant years ago still be weaned off lifelong immunosuppression?,specific,minilm,42763042,42763042|42755587|42741106|42767669|42742306,1,1,1.0,0.018
+q050,stress perfusion CMR ruling out left main and multivessel disease SPINS cohort,specific,minilm,42622598,42622598|42675101|42765170|42679138|42743336,1,1,1.0,0.0162
+q051,Which scan is best at spotting a clot in the heart after a heart attack?,natural,minilm,42671745,42577663|42604518|42600244|42671745|42647934,0,1,0.25,0.0198
+q052,Does the male sex hormone speed up kidney function decline with age?,natural,minilm,42749053,42749053|42753513|42739916|42751780|42766366,1,1,1.0,0.0148
+q053,PCOS renamed PMOS nosology implications,abbreviation,minilm,42550941,42749129|42727321|42550941|42708062|42778212,0,1,0.333333,0.0156
+q054,What is known about dental and mouth problems in people with failing kidneys?,natural,minilm,42752066,42752066|42774785|42725016|42766244|42776590,1,1,1.0,0.0173
+q055,BPA exposure gut-kidney axis CKD network toxicology,abbreviation,minilm,42771980,42771980|42744603|42760653|42759910|42771981,1,1,1.0,0.0164
+q056,SGLT2 inhibitors after acute MI benefit beyond diabetic patients,drug,minilm,42659939,42739811|42724505|42613674|42744984|42759692,0,0,0.0,0.017
+q057,stress hyperglycemia ratio prognosis PCI dose-response,specific,minilm,42674805,42674805|42716472|42705131|42754528|42609313,1,1,1.0,0.0122
+q058,PFO antebrachial vein thrombosis recurrent coronary thrombosis STEMI case,abbreviation,minilm,42609934,42610997|42609934|42689263|42625537|42682540,0,1,0.5,0.0206
+q059,CRRT dose and circuit anticoagulation in cirrhosis ACLF registries,abbreviation,minilm,42752385,42752385|42739903|42722353|42772677|42764643,1,1,1.0,0.0166
+q060,Which biologic should be chosen for severe asthma driven by type 2 inflammation?,specific,minilm,42751837,42703550|42751837|42705807|42763805|42619443,0,1,0.5,0.0153
+q001,CMD effect on MS disease activity,abbreviation,medcpt,42721850,42578759|42683255|42595369|42680232|42767254,0,0,0.0,0.2299
+q002,dupilumab response severe asthma microbiome,drug,medcpt,42773061,42613688|42745001|42773061|42697277|42674280,0,1,0.333333,0.0433
+q003,Why do existing genotype imputation panels perform poorly for Pacific Islander populations?,natural,medcpt,42754676,42732789|42661462|42598065|42742633|42758720,0,0,0.0,0.0565
+q004,How does the way patients reinterpret their own health affect quality-of-life measurement after kidney transplantation?,specific,medcpt,42766229,42742306|42766229|42736069|42763042|42760016,0,1,0.5,0.0463
+q005,TBI outcomes frailty older adults,abbreviation,medcpt,42775045,42775045|42734883|42717728|42684053|42760017,1,1,1.0,0.0363
+q006,semaglutide gynecological adverse effects,drug,medcpt,42751094,42751094|42733032|42760621|42751099|42747132,1,1,1.0,0.0362
+q007,What neurological emergency can follow eclampsia and how does it typically present?,natural,medcpt,42757081,42719660|42757081|42750675|42713192|42733499,0,1,0.5,0.0401
+q008,Could obesity and diabetes medications help with chronic inflammatory skin conditions?,natural,medcpt,42728528,42727867|42690609|42728528|42706128|42725193,0,1,0.333333,0.0379
+q009,Do women have worse recovery and survival than men after high-risk cardiac surgery?,specific,medcpt,42622119,42622119|42698878|42732600|42569294|42663617,1,1,1.0,0.038
+q010,CKD renal lipid accumulation mechanism,abbreviation,medcpt,42775821,42726513|42735033|42770894|42746036|42727319,0,0,0.0,0.0351
+q011,How does rising ambient temperature threaten kidney health?,natural,medcpt,42749859,42749859|42748031|42772347|42747574|42771569,1,1,1.0,0.0349
+q012,SGHS eGFRcys eGFRcr ratio DKD outcomes,abbreviation,medcpt,42754334,42754334|42772350|42761225|42739916|42765280,1,1,1.0,0.0357
+q013,SGLT2 inhibitor effects on hemoglobin and bone turnover,drug,medcpt,42754980,42754980|42700538|42732326|42723833|42762054,1,1,1.0,0.0405
+q014,What liver-secreted proteins connect fatty liver disease with type 2 diabetes?,specific,medcpt,42737812,42730872|42737812|42737722|42735880|42776131,0,1,0.5,0.038
+q015,DFU antibiotic prescribing drug interactions,abbreviation,medcpt,42740730,42740730|42718580|42768731|42706484|42742306,1,1,1.0,0.0401
+q016,Why do older patients from minority backgrounds use blood pressure monitoring gadgets less often?,natural,medcpt,42713576,42713576|42761219|42778296|42740891|42711508,1,1,1.0,0.0577
+q017,How should clinicians decide whether to admit a patient with a skin infection?,natural,medcpt,42759235,42759235|42776649|42640995|42645350|42723299,1,1,1.0,0.0568
+q018,short chain fatty acids bile acids host metabolism signaling,drug,medcpt,42706976,42633442|42707375|42706976|42761811|42712928,0,1,0.333333,0.0425
+q019,What grading system combines nasal cytology with comorbidities in nasal polyp disease?,specific,medcpt,42587833,42587833|42612655|42733480|42592142|42740768,1,1,1.0,0.0452
+q020,Can engineered living tissue and soft robotics replace dialysis?,natural,medcpt,42764249,42764249|42761881|42760520|42739162|42764197,1,1,1.0,0.0477
+q021,When during pregnancy do the earliest molecular signs of pre-eclampsia appear in maternal blood?,specific,medcpt,42762647,42730887|42770927|42735512|42739732|42762647,0,1,0.2,0.0637
+q022,ARI hospital admissions viral co-infection air quality,abbreviation,medcpt,42747984,42747984|42683249|42778325|42625150|42627340,1,1,1.0,0.0374
+q023,MINT trial recurrent MI troponin review,abbreviation,medcpt,42571785,42571785|42620386|42589588|42612493|42621672,1,1,1.0,0.0408
+q024,Does combining traditional Chinese exercise with weight training lower heart and metabolic risk in older diabetics?,natural,medcpt,42723826,42736402|42723826|42713583|42701605|42698552,0,1,0.5,0.0507
+q025,How well is stroke cause investigation documented in low-resource African hospitals?,natural,medcpt,42710329,42710329|42699213|42757934|42767254|42711508,1,1,1.0,0.0482
+q026,prolonged air leak pleural effusion after lung resection risk factors,specific,medcpt,42735008,42735008|42774479|42690353|42775491|42583478,1,1,1.0,0.0485
+q027,COPD airflow obstruction severity AMI five year mortality,abbreviation,medcpt,42646620,42646620|42779315|42625150|42652058|42769999,1,1,1.0,0.0406
+q028,testosterone cypionate versus dexamethasone equine asthma,drug,medcpt,42702362,42702362|42751607|42688694|42777937|42741602,1,1,1.0,0.039
+q029,What is the quality of evidence for traditional herbal remedies added to standard asthma treatment?,natural,medcpt,42759678,42751698|42671407|42625509|42779315|42707905,0,0,0.0,0.0419
+q030,How do researchers measure whether patients in Africa take their long-term medicines as prescribed?,natural,medcpt,42749368,42726373|42726776|42764987|42749368|42750550,0,1,0.25,0.041
+q031,Why can a repaired heart shunt still progress to pulmonary vascular disease decades later at altitude?,natural,medcpt,42763416,42763416|42711802|42758371|42731734|42729599,1,1,1.0,0.0459
+q032,PGL catecholamine induced cardiomyopathy DCM phenotype,abbreviation,medcpt,42733268,42733268|42656214|42569281|42755878|42656083,1,1,1.0,0.0438
+q033,GLP-1RA dual agonist weight loss heterogeneity meta-regression,drug,medcpt,42733128,42700367|42736042|42750018|42730869|42733032,0,0,0.0,0.0418
+q034,COPD incident atrial fibrillation kidney disease meta-analysis,abbreviation,medcpt,42602993,42602993|42717190|42741446|42769999|42762642,1,1,1.0,0.0566
+q035,Why can't the tiered hospital network model used for stroke be applied directly to cardiogenic shock?,specific,medcpt,42743341,42743341|42667225|42558062|42743347|42636314,1,1,1.0,0.0458
+q036,NSTEMI invasive versus conservative strategy patients over 75,abbreviation,medcpt,42640250,42765399|42640250|42731862|42626043|42567766,0,1,0.5,0.0376
+q037,Which interventions rank highest for stopping prediabetes becoming diabetes?,specific,medcpt,42711998,42736402|42771870|42772706|42743331|42771875,0,0,0.0,0.0413
+q038,semaglutide SELECT trial MACE reduction mediated by thromboinflammation,drug,medcpt,42738873,42610271|42738873|42733032|42747132|42760621,0,1,0.5,0.0362
+q039,exendin-4 Gila monster venom origin of diabetes drugs,drug,medcpt,42749027,42749027|42745130|42727920|42760621|42742590,1,1,1.0,0.0362
+q040,GLP-1 RA mild cognitive impairment progression to dementia target trial emulation,drug,medcpt,42769274,42769274|42736402|42778649|42742590|42727920,1,1,1.0,0.0443
+q041,How was a consistent physiotherapy assessment for children with breathing problems rolled out across a national health service?,natural,medcpt,42770384,42770384|42767897|42736389|42578759|42760885,1,1,1.0,0.0463
+q042,ribupatide HRS9531 dual agonist single and multiple ascending dose,drug,medcpt,42764407,42764407|42712041|42698423|42707905|42751607,1,1,1.0,0.039
+q043,REPRIEVE baseline HTN prevalence MACE people with HIV,abbreviation,medcpt,42699213,42699213|42726776|42720139|42731860|42751808,1,1,1.0,0.0396
+q044,LVT despite DOAC therapy in HFrEF anticoagulation duration,abbreviation,medcpt,42633126,42758371|42633126|42701883|42770881|42741576,0,1,0.5,0.0368
+q045,Do patients on newer injectable asthma drugs actually breathe better than those on standard inhalers?,natural,medcpt,42763757,42671407|42779315|42665599|42767801|42625509,0,0,0.0,0.0443
+q046,Can automated reminders through a patient portal improve routine monitoring in type 2 diabetes?,natural,medcpt,42771875,42700349|42771875|42751409|42771870|42751037,0,1,0.5,0.0602
+q047,What does a feasible exercise programme for older people with high blood pressure in the countryside look like?,specific,medcpt,42773923,42773923|42736402|42746159|42669035|42712144,1,1,1.0,0.0422
+q048,bivalirudin versus heparin bleeding risk primary PCI STEMI,drug,medcpt,42663356,42663356|42609025|42731862|42770881|42735223,1,1,1.0,0.0374
+q049,Can someone who had a kidney transplant years ago still be weaned off lifelong immunosuppression?,specific,medcpt,42763042,42763042|42742306|42736069|42755587|42769876,1,1,1.0,0.0435
+q050,stress perfusion CMR ruling out left main and multivessel disease SPINS cohort,specific,medcpt,42622598,42622598|42656083|42765399|42765400|42626043,1,1,1.0,0.0444
+q051,Which scan is best at spotting a clot in the heart after a heart attack?,natural,medcpt,42671745,42626043|42735223|42754358|42647934|42604518,0,0,0.0,0.0418
+q052,Does the male sex hormone speed up kidney function decline with age?,natural,medcpt,42749053,42749053|42751780|42712144|42753513|42778710,1,1,1.0,0.04
+q053,PCOS renamed PMOS nosology implications,abbreviation,medcpt,42550941,42708062|42749129|42701559|42550941|42727321,0,1,0.25,0.0353
+q054,What is known about dental and mouth problems in people with failing kidneys?,natural,medcpt,42752066,42752066|42772350|42774379|42742302|42775144,1,1,1.0,0.0401
+q055,BPA exposure gut-kidney axis CKD network toxicology,abbreviation,medcpt,42771980,42771980|42759910|42772347|42741680|42737782,1,1,1.0,0.0419
+q056,SGLT2 inhibitors after acute MI benefit beyond diabetic patients,drug,medcpt,42659939,42704622|42659939|42744984|42701883|42765974,0,1,0.5,0.0363
+q057,stress hyperglycemia ratio prognosis PCI dose-response,specific,medcpt,42674805,42674805|42609313|42630147|42730743|42622598,1,1,1.0,0.0344
+q058,PFO antebrachial vein thrombosis recurrent coronary thrombosis STEMI case,abbreviation,medcpt,42609934,42610997|42689263|42735223|42754358|42678070,0,0,0.0,0.0372
+q059,CRRT dose and circuit anticoagulation in cirrhosis ACLF registries,abbreviation,medcpt,42752385,42752385|42739523|42722353|42748408|42741790,1,1,1.0,0.0338
+q060,Which biologic should be chosen for severe asthma driven by type 2 inflammation?,specific,medcpt,42751837,42751837|42755877|42703550|42713509|42613890,1,1,1.0,0.0394
+q001,CMD effect on MS disease activity,abbreviation,hybrid,42721850,42765974|42736402|42688580|42574730|42769999,0,0,0.0,0.0454
+q002,dupilumab response severe asthma microbiome,drug,hybrid,42773061,42745001|42697277|42613688|42773061|42674280,0,1,0.25,0.0453
+q003,Why do existing genotype imputation panels perform poorly for Pacific Islander populations?,natural,hybrid,42754676,42758720|42772347|42622227|42767801|42722881,0,0,0.0,0.05
+q004,How does the way patients reinterpret their own health affect quality-of-life measurement after kidney transplantation?,specific,hybrid,42766229,42766229|42763042|42742306|42766287|42755587,1,1,1.0,0.0542
+q005,TBI outcomes frailty older adults,abbreviation,hybrid,42775045,42775045|42605666|42734883|42760017|42717728,1,1,1.0,0.0404
+q006,semaglutide gynecological adverse effects,drug,hybrid,42751094,42751094|42756737|42610271|42766517|42747132,1,1,1.0,0.0376
+q007,What neurological emergency can follow eclampsia and how does it typically present?,natural,hybrid,42757081,42750675|42757081|42719660|42717311|42736389,0,1,0.5,0.0451
+q008,Could obesity and diabetes medications help with chronic inflammatory skin conditions?,natural,hybrid,42728528,42727867|42690609|42741157|42699957|42753972,0,0,0.0,0.0449
+q009,Do women have worse recovery and survival than men after high-risk cardiac surgery?,specific,hybrid,42622119,42622119|42637001|42736539|42743347|42710965,1,1,1.0,0.0479
+q010,CKD renal lipid accumulation mechanism,abbreviation,hybrid,42775821,42775821|42737421|42754265|42751008|42746036,1,1,1.0,0.043
+q011,How does rising ambient temperature threaten kidney health?,natural,hybrid,42749859,42748031|42749859|42747574|42730369|42771569,0,1,0.5,0.0435
+q012,SGHS eGFRcys eGFRcr ratio DKD outcomes,abbreviation,hybrid,42754334,42754334|42761225|42739170|42750757|42774062,1,1,1.0,0.0385
+q013,SGLT2 inhibitor effects on hemoglobin and bone turnover,drug,hybrid,42754980,42754980|42765812|42745769|42742671|42744984,1,1,1.0,0.0388
+q014,What liver-secreted proteins connect fatty liver disease with type 2 diabetes?,specific,hybrid,42737812,42730872|42737722|42733913|42746420|42713454,0,0,0.0,0.0524
+q015,DFU antibiotic prescribing drug interactions,abbreviation,hybrid,42740730,42740730|42724855|42755618|42772884|42742302,1,1,1.0,0.0379
+q016,Why do older patients from minority backgrounds use blood pressure monitoring gadgets less often?,natural,hybrid,42713576,42713576|42778296|42761219|42722229|42778206,1,1,1.0,0.0488
+q017,How should clinicians decide whether to admit a patient with a skin infection?,natural,hybrid,42759235,42725193|42746449|42598065|42764157|42645350,0,0,0.0,0.0516
+q018,short chain fatty acids bile acids host metabolism signaling,drug,hybrid,42706976,42706976|42707375|42726468|42633442|42712928,1,1,1.0,0.0449
+q019,What grading system combines nasal cytology with comorbidities in nasal polyp disease?,specific,hybrid,42587833,42587833|42612655|42733480|42589941|42587564,1,1,1.0,0.0558
+q020,Can engineered living tissue and soft robotics replace dialysis?,natural,hybrid,42764249,42764249|42761881|42741004|42723299|42654062,1,1,1.0,0.0423
+q021,When during pregnancy do the earliest molecular signs of pre-eclampsia appear in maternal blood?,specific,hybrid,42762647,42762647|42736572|42776108|42739732|42770927,1,1,1.0,0.053
+q022,ARI hospital admissions viral co-infection air quality,abbreviation,hybrid,42747984,42747984|42612667|42683249|42627340|42634888,1,1,1.0,0.046
+q023,MINT trial recurrent MI troponin review,abbreviation,hybrid,42571785,42571785|42621672|42653098|42735223|42620386,1,1,1.0,0.0437
+q024,Does combining traditional Chinese exercise with weight training lower heart and metabolic risk in older diabetics?,natural,hybrid,42723826,42723826|42701605|42778091|42712444|42698552,1,1,1.0,0.0624
+q025,How well is stroke cause investigation documented in low-resource African hospitals?,natural,hybrid,42710329,42710329|42767254|42772298|42777185|42749368,1,1,1.0,0.054
+q026,prolonged air leak pleural effusion after lung resection risk factors,specific,hybrid,42735008,42735008|42774479|42620471|42600244|42690353,1,1,1.0,0.0445
+q027,COPD airflow obstruction severity AMI five year mortality,abbreviation,hybrid,42646620,42646620|42699708|42701440|42605492|42753772,1,1,1.0,0.0425
+q028,testosterone cypionate versus dexamethasone equine asthma,drug,hybrid,42702362,42702362|42631798|42663965|42697277|42605209,1,1,1.0,0.0428
+q029,What is the quality of evidence for traditional herbal remedies added to standard asthma treatment?,natural,hybrid,42759678,42665169|42699833|42666461|42582728|42759678,0,1,0.2,0.0575
+q030,How do researchers measure whether patients in Africa take their long-term medicines as prescribed?,natural,hybrid,42749368,42766557|42645867|42726373|42578041|42726776,0,0,0.0,0.0521
+q031,Why can a repaired heart shunt still progress to pulmonary vascular disease decades later at altitude?,natural,hybrid,42763416,42711802|42763416|42758371|42763816|42735016,0,1,0.5,0.0507
+q032,PGL catecholamine induced cardiomyopathy DCM phenotype,abbreviation,hybrid,42733268,42733268|42656214|42738796|42743103|42758342,1,1,1.0,0.0441
+q033,GLP-1RA dual agonist weight loss heterogeneity meta-regression,drug,hybrid,42733128,42733128|42741141|42768825|42747132|42722378,1,1,1.0,0.0547
+q034,COPD incident atrial fibrillation kidney disease meta-analysis,abbreviation,hybrid,42602993,42602993|42717190|42769999|42754076|42603211,1,1,1.0,0.0708
+q035,Why can't the tiered hospital network model used for stroke be applied directly to cardiogenic shock?,specific,hybrid,42743341,42743341|42636314|42558062|42743346|42743344,1,1,1.0,0.0615
+q036,NSTEMI invasive versus conservative strategy patients over 75,abbreviation,hybrid,42640250,42640250|42712246|42567766|42554061|42622139,1,1,1.0,0.0421
+q037,Which interventions rank highest for stopping prediabetes becoming diabetes?,specific,hybrid,42711998,42771870|42711998|42736402|42709983|42567096,0,1,0.5,0.0629
+q038,semaglutide SELECT trial MACE reduction mediated by thromboinflammation,drug,hybrid,42738873,42610271|42738873|42747132|42733032|42748474,0,1,0.5,0.062
+q039,exendin-4 Gila monster venom origin of diabetes drugs,drug,hybrid,42749027,42749027|42766134|42768195|42618217|42724189,1,1,1.0,0.0459
+q040,GLP-1 RA mild cognitive impairment progression to dementia target trial emulation,drug,hybrid,42769274,42769274|42766134|42774975|42697752|42778649,1,1,1.0,0.0456
+q041,How was a consistent physiotherapy assessment for children with breathing problems rolled out across a national health service?,natural,hybrid,42770384,42770384|42705247|42634888|42756976|42588189,1,1,1.0,0.054
+q042,ribupatide HRS9531 dual agonist single and multiple ascending dose,drug,hybrid,42764407,42764407|42712041|42750550|42736042|42762462,1,1,1.0,0.0484
+q043,REPRIEVE baseline HTN prevalence MACE people with HIV,abbreviation,hybrid,42699213,42699213|42726776|42731860|42720139|42751808,1,1,1.0,0.0453
+q044,LVT despite DOAC therapy in HFrEF anticoagulation duration,abbreviation,hybrid,42633126,42633126|42757205|42739523|42701883|42694889,1,1,1.0,0.0466
+q045,Do patients on newer injectable asthma drugs actually breathe better than those on standard inhalers?,natural,hybrid,42763757,42665599|42767801|42631798|42605209|42699833,0,0,0.0,0.0607
+q046,Can automated reminders through a patient portal improve routine monitoring in type 2 diabetes?,natural,hybrid,42771875,42771875|42700349|42763494|42751409|42777147,1,1,1.0,0.0577
+q047,What does a feasible exercise programme for older people with high blood pressure in the countryside look like?,specific,hybrid,42773923,42778091|42746159|42773923|42669035|42740891,0,1,0.333333,0.0603
+q048,bivalirudin versus heparin bleeding risk primary PCI STEMI,drug,hybrid,42663356,42663356|42731862|42632553|42765781|42609025,1,1,1.0,0.0451
+q049,Can someone who had a kidney transplant years ago still be weaned off lifelong immunosuppression?,specific,hybrid,42763042,42763042|42736069|42759614|42755587|42761881,1,1,1.0,0.0534
+q050,stress perfusion CMR ruling out left main and multivessel disease SPINS cohort,specific,hybrid,42622598,42622598|42675101|42745232|42559976|42769981,1,1,1.0,0.0527
+q051,Which scan is best at spotting a clot in the heart after a heart attack?,natural,hybrid,42671745,42576979|42696779|42620386|42669411|42732210,0,0,0.0,0.0528
+q052,Does the male sex hormone speed up kidney function decline with age?,natural,hybrid,42749053,42749053|42739022|42739916|42753513|42739991,1,1,1.0,0.0505
+q053,PCOS renamed PMOS nosology implications,abbreviation,hybrid,42550941,42550941|42749129|42727321|42701559|42728670,1,1,1.0,0.0646
+q054,What is known about dental and mouth problems in people with failing kidneys?,natural,hybrid,42752066,42772347|42774785|42749859|42775144|42752066,0,1,0.2,0.0514
+q055,BPA exposure gut-kidney axis CKD network toxicology,abbreviation,hybrid,42771980,42771980|42737782|42759910|42749859|42760653,1,1,1.0,0.0453
+q056,SGLT2 inhibitors after acute MI benefit beyond diabetic patients,drug,hybrid,42659939,42659939|42744984|42724505|42741732|42769931,1,1,1.0,0.0511
+q057,stress hyperglycemia ratio prognosis PCI dose-response,specific,hybrid,42674805,42674805|42609313|42567766|42770881|42735001,1,1,1.0,0.0559
+q058,PFO antebrachial vein thrombosis recurrent coronary thrombosis STEMI case,abbreviation,hybrid,42609934,42679139|42610997|42682540|42643744|42770881,0,0,0.0,0.0475
+q059,CRRT dose and circuit anticoagulation in cirrhosis ACLF registries,abbreviation,hybrid,42752385,42752385|42739523|42730775|42717391|42739509,1,1,1.0,0.0427
+q060,Which biologic should be chosen for severe asthma driven by type 2 inflammation?,specific,hybrid,42751837,42613890|42652058|42755877|42751837|42707785,0,1,0.25,0.0707
+q001,CMD effect on MS disease activity,abbreviation,hybrid_rerank,42721850,42721850|42688580|42765974|42766238|42731377,1,1,1.0,5.9742
+q002,dupilumab response severe asthma microbiome,drug,hybrid_rerank,42773061,42773061|42621786|42745001|42652833|42742633,1,1,1.0,5.6167
+q003,Why do existing genotype imputation panels perform poorly for Pacific Islander populations?,natural,hybrid_rerank,42754676,42754676|42742633|42626043|42722881|42732789,1,1,1.0,5.2384
+q004,How does the way patients reinterpret their own health affect quality-of-life measurement after kidney transplantation?,specific,hybrid_rerank,42766229,42766229|42742306|42751027|42774785|42772350,1,1,1.0,5.3325
+q005,TBI outcomes frailty older adults,abbreviation,hybrid_rerank,42775045,42775045|42756623|42734883|42746159|42605666,1,1,1.0,5.284
+q006,semaglutide gynecological adverse effects,drug,hybrid_rerank,42751094,42751094|42730115|42757217|42755517|42773534,1,1,1.0,5.2297
+q007,What neurological emergency can follow eclampsia and how does it typically present?,natural,hybrid_rerank,42757081,42757081|42750675|42733499|42719660|42730345,1,1,1.0,5.6976
+q008,Could obesity and diabetes medications help with chronic inflammatory skin conditions?,natural,hybrid_rerank,42728528,42727867|42741157|42728528|42770665|42706128,0,1,0.333333,5.7979
+q009,Do women have worse recovery and survival than men after high-risk cardiac surgery?,specific,hybrid_rerank,42622119,42622119|42736539|42637001|42569294|42732600,1,1,1.0,5.4787
+q010,CKD renal lipid accumulation mechanism,abbreviation,hybrid_rerank,42775821,42775821|42735033|42746036|42754265|42751008,1,1,1.0,4.669
+q011,How does rising ambient temperature threaten kidney health?,natural,hybrid_rerank,42749859,42748031|42749859|42772347|42747574|42771569,0,1,0.5,5.565
+q012,SGHS eGFRcys eGFRcr ratio DKD outcomes,abbreviation,hybrid_rerank,42754334,42754334|42739916|42745596|42774062|42750757,1,1,1.0,5.4492
+q013,SGLT2 inhibitor effects on hemoglobin and bone turnover,drug,hybrid_rerank,42754980,42754980|42765812|42742671|42745769|42735033,1,1,1.0,5.6366
+q014,What liver-secreted proteins connect fatty liver disease with type 2 diabetes?,specific,hybrid_rerank,42737812,42737812|42737722|42777698|42735880|42730872,1,1,1.0,5.6081
+q015,DFU antibiotic prescribing drug interactions,abbreviation,hybrid_rerank,42740730,42740730|42755618|42741186|42718580|42706484,1,1,1.0,5.7788
+q016,Why do older patients from minority backgrounds use blood pressure monitoring gadgets less often?,natural,hybrid_rerank,42713576,42713576|42722229|42761219|42711508|42762427,1,1,1.0,5.538
+q017,How should clinicians decide whether to admit a patient with a skin infection?,natural,hybrid_rerank,42759235,42759235|42764157|42645350|42725193|42776649,1,1,1.0,5.7344
+q018,short chain fatty acids bile acids host metabolism signaling,drug,hybrid_rerank,42706976,42706976|42707375|42633442|42712928|42761811,1,1,1.0,6.2997
+q019,What grading system combines nasal cytology with comorbidities in nasal polyp disease?,specific,hybrid_rerank,42587833,42587833|42587564|42740768|42612655|42589941,1,1,1.0,5.699
+q020,Can engineered living tissue and soft robotics replace dialysis?,natural,hybrid_rerank,42764249,42764249|42764197|42761881|42739162|42760520,1,1,1.0,5.6093
+q021,When during pregnancy do the earliest molecular signs of pre-eclampsia appear in maternal blood?,specific,hybrid_rerank,42762647,42762647|42730887|42770927|42759740|42739732,1,1,1.0,5.4913
+q022,ARI hospital admissions viral co-infection air quality,abbreviation,hybrid_rerank,42747984,42747984|42612667|42614619|42675131|42733871,1,1,1.0,5.5222
+q023,MINT trial recurrent MI troponin review,abbreviation,hybrid_rerank,42571785,42571785|42653098|42589588|42620386|42735223,1,1,1.0,5.3056
+q024,Does combining traditional Chinese exercise with weight training lower heart and metabolic risk in older diabetics?,natural,hybrid_rerank,42723826,42723826|42778091|42709983|42701605|42712444,1,1,1.0,5.4709
+q025,How well is stroke cause investigation documented in low-resource African hospitals?,natural,hybrid_rerank,42710329,42710329|42767254|42777185|42702900|42699213,1,1,1.0,5.2007
+q026,prolonged air leak pleural effusion after lung resection risk factors,specific,hybrid_rerank,42735008,42735008|42774479|42583478|42761281|42771830,1,1,1.0,5.0515
+q027,COPD airflow obstruction severity AMI five year mortality,abbreviation,hybrid_rerank,42646620,42646620|42701440|42602993|42562770|42699708,1,1,1.0,5.3193
+q028,testosterone cypionate versus dexamethasone equine asthma,drug,hybrid_rerank,42702362,42702362|42751607|42741602|42777937|42688694,1,1,1.0,5.3102
+q029,What is the quality of evidence for traditional herbal remedies added to standard asthma treatment?,natural,hybrid_rerank,42759678,42759678|42582728|42751698|42665169|42688694,1,1,1.0,5.1035
+q030,How do researchers measure whether patients in Africa take their long-term medicines as prescribed?,natural,hybrid_rerank,42749368,42749368|42764987|42726776|42638984|42760948,1,1,1.0,5.2635
+q031,Why can a repaired heart shunt still progress to pulmonary vascular disease decades later at altitude?,natural,hybrid_rerank,42763416,42763416|42711802|42712503|42763816|42765479,1,1,1.0,5.3222
+q032,PGL catecholamine induced cardiomyopathy DCM phenotype,abbreviation,hybrid_rerank,42733268,42733268|42743103|42569281|42758342|42656214,1,1,1.0,4.8113
+q033,GLP-1RA dual agonist weight loss heterogeneity meta-regression,drug,hybrid_rerank,42733128,42733128|42730869|42724505|42722378|42736042,1,1,1.0,5.1466
+q034,COPD incident atrial fibrillation kidney disease meta-analysis,abbreviation,hybrid_rerank,42602993,42602993|42717190|42769999|42744984|42754076,1,1,1.0,5.3838
+q035,Why can't the tiered hospital network model used for stroke be applied directly to cardiogenic shock?,specific,hybrid_rerank,42743341,42743341|42743346|42743347|42667225|42636314,1,1,1.0,5.3973
+q036,NSTEMI invasive versus conservative strategy patients over 75,abbreviation,hybrid_rerank,42640250,42640250|42712246|42731862|42622139|42765399,1,1,1.0,5.454
+q037,Which interventions rank highest for stopping prediabetes becoming diabetes?,specific,hybrid_rerank,42711998,42711998|42736402|42771870|42709983|42717332,1,1,1.0,5.1898
+q038,semaglutide SELECT trial MACE reduction mediated by thromboinflammation,drug,hybrid_rerank,42738873,42738873|42610271|42733032|42747132|42729683,1,1,1.0,5.3538
+q039,exendin-4 Gila monster venom origin of diabetes drugs,drug,hybrid_rerank,42749027,42749027|42727920|42768195|42719233|42736042,1,1,1.0,5.4517
+q040,GLP-1 RA mild cognitive impairment progression to dementia target trial emulation,drug,hybrid_rerank,42769274,42769274|42778221|42774975|42778649|42560687,1,1,1.0,5.424
+q041,How was a consistent physiotherapy assessment for children with breathing problems rolled out across a national health service?,natural,hybrid_rerank,42770384,42770384|42767897|42760885|42578759|42625509,1,1,1.0,5.1859
+q042,ribupatide HRS9531 dual agonist single and multiple ascending dose,drug,hybrid_rerank,42764407,42764407|42712041|42756500|42762462|42736042,1,1,1.0,5.1993
+q043,REPRIEVE baseline HTN prevalence MACE people with HIV,abbreviation,hybrid_rerank,42699213,42699213|42726776|42731860|42751808|42720139,1,1,1.0,5.2537
+q044,LVT despite DOAC therapy in HFrEF anticoagulation duration,abbreviation,hybrid_rerank,42633126,42633126|42694889|42757205|42556443|42720139,1,1,1.0,5.1782
+q045,Do patients on newer injectable asthma drugs actually breathe better than those on standard inhalers?,natural,hybrid_rerank,42763757,42704292|42767801|42654454|42665599|42707905,0,0,0.0,5.1642
+q046,Can automated reminders through a patient portal improve routine monitoring in type 2 diabetes?,natural,hybrid_rerank,42771875,42771875|42700349|42718965|42771870|42751037,1,1,1.0,5.2425
+q047,What does a feasible exercise programme for older people with high blood pressure in the countryside look like?,specific,hybrid_rerank,42773923,42773923|42778091|42746159|42761219|42669035,1,1,1.0,5.4081
+q048,bivalirudin versus heparin bleeding risk primary PCI STEMI,drug,hybrid_rerank,42663356,42663356|42609025|42731862|42735966|42658178,1,1,1.0,5.1216
+q049,Can someone who had a kidney transplant years ago still be weaned off lifelong immunosuppression?,specific,hybrid_rerank,42763042,42763042|42742306|42739509|42751273|42736069,1,1,1.0,5.0911
+q050,stress perfusion CMR ruling out left main and multivessel disease SPINS cohort,specific,hybrid_rerank,42622598,42622598|42675101|42745232|42648787|42670979,1,1,1.0,5.15
+q051,Which scan is best at spotting a clot in the heart after a heart attack?,natural,hybrid_rerank,42671745,42604518|42647934|42626043|42754358|42732210,0,0,0.0,4.5001
+q052,Does the male sex hormone speed up kidney function decline with age?,natural,hybrid_rerank,42749053,42749053|42751780|42739022|42739916|42778710,1,1,1.0,5.065
+q053,PCOS renamed PMOS nosology implications,abbreviation,hybrid_rerank,42550941,42550941|42727321|42708062|42749129|42701559,1,1,1.0,5.1001
+q054,What is known about dental and mouth problems in people with failing kidneys?,natural,hybrid_rerank,42752066,42752066|42772347|42749859|42774785|42775144,1,1,1.0,5.3197
+q055,BPA exposure gut-kidney axis CKD network toxicology,abbreviation,hybrid_rerank,42771980,42771980|42759910|42739556|42737782|42774306,1,1,1.0,5.2715
+q056,SGLT2 inhibitors after acute MI benefit beyond diabetic patients,drug,hybrid_rerank,42659939,42659939|42739811|42704622|42759692|42712107,1,1,1.0,5.8004
+q057,stress hyperglycemia ratio prognosis PCI dose-response,specific,hybrid_rerank,42674805,42674805|42609313|42711688|42716472|42575579,1,1,1.0,6.1463
+q058,PFO antebrachial vein thrombosis recurrent coronary thrombosis STEMI case,abbreviation,hybrid_rerank,42609934,42609934|42610997|42679139|42643744|42682540,1,1,1.0,5.1873
+q059,CRRT dose and circuit anticoagulation in cirrhosis ACLF registries,abbreviation,hybrid_rerank,42752385,42752385|42761014|42739523|42717391|42748408,1,1,1.0,5.2579
+q060,Which biologic should be chosen for severe asthma driven by type 2 inflammation?,specific,hybrid_rerank,42751837,42613890|42751837|42707785|42714006|42703550,0,1,0.5,5.2551

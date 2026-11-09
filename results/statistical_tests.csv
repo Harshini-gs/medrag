@@ -1,0 +1,11 @@
+s1,s2,wilcoxon_stat,p_raw,p_adjusted,significant_at_0.05
+bm25,minilm,19.5,0.083265,0.582852,False
+bm25,medcpt,42.0,0.781511,1.0,False
+bm25,hybrid,12.0,0.705457,1.0,False
+bm25,hybrid_rerank,0.0,0.004678,0.046777,True
+minilm,medcpt,18.0,0.131668,0.65834,False
+minilm,hybrid,18.0,0.131668,0.65834,False
+minilm,hybrid_rerank,2.5,0.317311,1.0,False
+medcpt,hybrid,18.0,1.0,1.0,False
+medcpt,hybrid_rerank,0.0,0.008151,0.065208,False
+hybrid,hybrid_rerank,0.0,0.008151,0.065208,False
