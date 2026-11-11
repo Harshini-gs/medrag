@@ -1,0 +1,61 @@
+qid,question,type,category,n_successes,succeeding_strategies,bm25,minilm,medcpt,hybrid,hybrid_rerank
+q045,Do patients on newer injectable asthma drugs actually breathe better than those on standard inhalers?,natural,all_fail,0,,0,0,0,0,0
+q002,dupilumab response severe asthma microbiome,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q004,How does the way patients reinterpret their own health affect quality-of-life measurement after kidney transplantation?,specific,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q005,TBI outcomes frailty older adults,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q006,semaglutide gynecological adverse effects,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q007,What neurological emergency can follow eclampsia and how does it typically present?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q009,Do women have worse recovery and survival than men after high-risk cardiac surgery?,specific,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q011,How does rising ambient temperature threaten kidney health?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q012,SGHS eGFRcys eGFRcr ratio DKD outcomes,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q013,SGLT2 inhibitor effects on hemoglobin and bone turnover,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q015,DFU antibiotic prescribing drug interactions,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q018,short chain fatty acids bile acids host metabolism signaling,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q019,What grading system combines nasal cytology with comorbidities in nasal polyp disease?,specific,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q020,Can engineered living tissue and soft robotics replace dialysis?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q022,ARI hospital admissions viral co-infection air quality,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q023,MINT trial recurrent MI troponin review,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q024,Does combining traditional Chinese exercise with weight training lower heart and metabolic risk in older diabetics?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q025,How well is stroke cause investigation documented in low-resource African hospitals?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q026,prolonged air leak pleural effusion after lung resection risk factors,specific,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q027,COPD airflow obstruction severity AMI five year mortality,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q028,testosterone cypionate versus dexamethasone equine asthma,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q031,Why can a repaired heart shunt still progress to pulmonary vascular disease decades later at altitude?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q032,PGL catecholamine induced cardiomyopathy DCM phenotype,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q034,COPD incident atrial fibrillation kidney disease meta-analysis,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q035,Why can't the tiered hospital network model used for stroke be applied directly to cardiogenic shock?,specific,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q036,NSTEMI invasive versus conservative strategy patients over 75,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q038,semaglutide SELECT trial MACE reduction mediated by thromboinflammation,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q039,exendin-4 Gila monster venom origin of diabetes drugs,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q040,GLP-1 RA mild cognitive impairment progression to dementia target trial emulation,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q041,How was a consistent physiotherapy assessment for children with breathing problems rolled out across a national health service?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q042,ribupatide HRS9531 dual agonist single and multiple ascending dose,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q043,REPRIEVE baseline HTN prevalence MACE people with HIV,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q044,LVT despite DOAC therapy in HFrEF anticoagulation duration,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q046,Can automated reminders through a patient portal improve routine monitoring in type 2 diabetes?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q048,bivalirudin versus heparin bleeding risk primary PCI STEMI,drug,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q049,Can someone who had a kidney transplant years ago still be weaned off lifelong immunosuppression?,specific,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q050,stress perfusion CMR ruling out left main and multivessel disease SPINS cohort,specific,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q052,Does the male sex hormone speed up kidney function decline with age?,natural,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q053,PCOS renamed PMOS nosology implications,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q055,BPA exposure gut-kidney axis CKD network toxicology,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q057,stress hyperglycemia ratio prognosis PCI dose-response,specific,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q059,CRRT dose and circuit anticoagulation in cirrhosis ACLF registries,abbreviation,all_succeed,5,bm25|minilm|medcpt|hybrid|hybrid_rerank,1,1,1,1,1
+q001,CMD effect on MS disease activity,abbreviation,partial_fail,3,bm25|minilm|hybrid_rerank,1,1,0,0,1
+q003,Why do existing genotype imputation panels perform poorly for Pacific Islander populations?,natural,partial_fail,3,bm25|minilm|hybrid_rerank,1,1,0,0,1
+q008,Could obesity and diabetes medications help with chronic inflammatory skin conditions?,natural,partial_fail,3,minilm|medcpt|hybrid_rerank,0,1,1,0,1
+q010,CKD renal lipid accumulation mechanism,abbreviation,partial_fail,4,bm25|minilm|hybrid|hybrid_rerank,1,1,0,1,1
+q014,What liver-secreted proteins connect fatty liver disease with type 2 diabetes?,specific,partial_fail,3,minilm|medcpt|hybrid_rerank,0,1,1,0,1
+q016,Why do older patients from minority backgrounds use blood pressure monitoring gadgets less often?,natural,partial_fail,4,bm25|medcpt|hybrid|hybrid_rerank,1,0,1,1,1
+q017,How should clinicians decide whether to admit a patient with a skin infection?,natural,partial_fail,3,minilm|medcpt|hybrid_rerank,0,1,1,0,1
+q021,When during pregnancy do the earliest molecular signs of pre-eclampsia appear in maternal blood?,specific,partial_fail,4,bm25|medcpt|hybrid|hybrid_rerank,1,0,1,1,1
+q029,What is the quality of evidence for traditional herbal remedies added to standard asthma treatment?,natural,partial_fail,3,minilm|hybrid|hybrid_rerank,0,1,0,1,1
+q030,How do researchers measure whether patients in Africa take their long-term medicines as prescribed?,natural,partial_fail,3,minilm|medcpt|hybrid_rerank,0,1,1,0,1
+q033,GLP-1RA dual agonist weight loss heterogeneity meta-regression,drug,partial_fail,4,bm25|minilm|hybrid|hybrid_rerank,1,1,0,1,1
+q037,Which interventions rank highest for stopping prediabetes becoming diabetes?,specific,partial_fail,4,bm25|minilm|hybrid|hybrid_rerank,1,1,0,1,1
+q047,What does a feasible exercise programme for older people with high blood pressure in the countryside look like?,specific,partial_fail,4,minilm|medcpt|hybrid|hybrid_rerank,0,1,1,1,1
+q054,What is known about dental and mouth problems in people with failing kidneys?,natural,partial_fail,4,minilm|medcpt|hybrid|hybrid_rerank,0,1,1,1,1
+q056,SGLT2 inhibitors after acute MI benefit beyond diabetic patients,drug,partial_fail,4,bm25|medcpt|hybrid|hybrid_rerank,1,0,1,1,1
+q058,PFO antebrachial vein thrombosis recurrent coronary thrombosis STEMI case,abbreviation,partial_fail,3,bm25|minilm|hybrid_rerank,1,1,0,0,1
+q060,Which biologic should be chosen for severe asthma driven by type 2 inflammation?,specific,partial_fail,4,minilm|medcpt|hybrid|hybrid_rerank,0,1,1,1,1
+q051,Which scan is best at spotting a clot in the heart after a heart attack?,natural,solo_winner,1,minilm,0,1,0,0,0
