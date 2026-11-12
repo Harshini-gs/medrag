@@ -290,6 +290,101 @@ def clear_search_results():
     st.session_state.last_search_eval_qid = ""
 
 
+def evaluation_verdicts(
+    results_by_strategy,
+    errors_by_strategy,
+    availability,
+    evaluation,
+    last_search_query,
+    last_search_eval_qid,
+    last_search_top_k,
+    top_k,
+):
+    results_match_evaluation = bool(
+        evaluation
+        and last_search_eval_qid == evaluation["qid"]
+        and last_search_query == evaluation["question"]
+    )
+    gold_pmids = (
+        {str(pmid) for pmid in evaluation["gold_pmids"]}
+        if evaluation
+        else set()
+    )
+    verdicts = {}
+
+    for strategy_name, _ in STRATEGIES:
+        strategy_available = availability[strategy_name]["available"]
+        reranker_pending = (
+            strategy_name == "Hybrid + Rerank"
+            and availability["Hybrid"]["available"]
+            and not st.session_state.get("reranker_initialization_error")
+            and not st.session_state.get("reranker_initialized")
+        )
+
+        if not strategy_available and not reranker_pending:
+            verdicts[strategy_name] = "unavailable"
+            continue
+        if not results_match_evaluation:
+            verdicts[strategy_name] = "pending"
+            continue
+        if strategy_name in errors_by_strategy:
+            verdicts[strategy_name] = "unavailable"
+            continue
+        if strategy_name not in results_by_strategy:
+            verdicts[strategy_name] = "pending"
+            continue
+
+        documents = results_by_strategy[strategy_name]
+        inspected_count = min(top_k, len(documents))
+        if any(
+            str(document.get("pmid", "")) in gold_pmids
+            for document in documents[:inspected_count]
+        ):
+            verdicts[strategy_name] = "correct"
+        elif len(documents) < top_k and top_k != last_search_top_k:
+            verdicts[strategy_name] = "pending"
+        else:
+            verdicts[strategy_name] = "incorrect"
+
+    return verdicts
+
+
+def render_evaluation_verdict_strip(verdicts, top_k):
+    verdict_details = {
+        "correct": ("✓", "Correct", "correct"),
+        "incorrect": ("✗", "Incorrect", "incorrect"),
+        "unavailable": ("—", "Unavailable", "neutral"),
+        "pending": ("…", "Pending", "neutral"),
+    }
+    items = []
+    for strategy_name, _ in STRATEGIES:
+        verdict = verdicts[strategy_name]
+        icon, label, style = verdict_details[verdict]
+        items.append(
+            f'<span class="evaluation-verdict-item" '
+            f'aria-label="{html.escape(strategy_name)}: {label}">'
+            f'<span class="evaluation-verdict-name">'
+            f'{html.escape(strategy_name)}</span>'
+            f'<span class="evaluation-verdict-icon {style}">'
+            f'{icon}</span>'
+            f'<span class="evaluation-verdict-status {style}">'
+            f'{label}</span></span>'
+        )
+
+    st.markdown(
+        f'<div class="evaluation-verdict-strip" '
+        f'aria-label="Evaluation Verdict, Top {top_k}">'
+        f'<span class="evaluation-verdict-heading">'
+        f'Evaluation Verdict · Top {top_k}</span>'
+        f'{"".join(items)}</div>',
+        unsafe_allow_html=True,
+    )
+    st.caption(
+        "A strategy is marked correct if it retrieves at least one Gold PMID "
+        "within the selected top-k results."
+    )
+
+
 def add_search_to_history(query):
     history = st.session_state.search_history
     normalized_query = query.casefold()
@@ -808,6 +903,71 @@ html, body, [class*="css"] {
     color: var(--teal) !important;
 }
 
+.evaluation-verdict-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    margin: 0.8rem 0 1rem;
+    padding: 0.35rem 0.55rem;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.evaluation-verdict-heading,
+.evaluation-verdict-item {
+    padding: 0.2rem 0.55rem;
+    white-space: nowrap;
+}
+
+.evaluation-verdict-heading {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.evaluation-verdict-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-left: 1px solid var(--border);
+}
+
+.evaluation-verdict-name {
+    font-weight: 500;
+}
+
+.evaluation-verdict-icon,
+.evaluation-verdict-status {
+    font-weight: 600;
+}
+
+.evaluation-verdict-icon {
+    font-size: 14px;
+}
+
+.evaluation-verdict-status {
+    font-size: 11px;
+}
+
+.evaluation-verdict-icon.correct,
+.evaluation-verdict-status.correct {
+    color: #147D52;
+}
+
+.evaluation-verdict-icon.incorrect,
+.evaluation-verdict-status.incorrect {
+    color: #B42318;
+}
+
+.evaluation-verdict-icon.neutral,
+.evaluation-verdict-status.neutral {
+    color: #7A8797;
+}
+
 .result-metadata {
     display: flex;
     flex-wrap: wrap;
@@ -1107,6 +1267,14 @@ if st.session_state.evaluation_mode and evaluation_questions:
         on_change=populate_evaluation_query,
     )
 
+selected_evaluation = next(
+    (
+        entry for entry in evaluation_questions
+        if entry["qid"] == st.session_state.get("evaluation_question_id")
+    ),
+    None,
+)
+
 with st.form("research_search", border=False):
     query = st.text_input(
         "Research question",
@@ -1160,14 +1328,6 @@ if search_requested:
         results_by_strategy = {}
         errors_by_strategy = {}
 
-        selected_evaluation = next(
-            (
-                entry for entry in evaluation_questions
-                if entry["qid"]
-                == st.session_state.get("evaluation_question_id")
-            ),
-            None,
-        )
         gold_pmids = []
         eval_qid = ""
         if (
@@ -1204,6 +1364,7 @@ if search_requested:
                     st.session_state.pop(
                         "reranker_initialization_error", None
                     )
+                    availability[strategy_name]["available"] = True
             except Exception as error:
                 errors_by_strategy[strategy_name] = str(error)
                 if strategy_name == "Hybrid + Rerank":
@@ -1211,6 +1372,7 @@ if search_requested:
                     st.session_state.reranker_initialization_error = str(
                         error
                     )
+                    availability[strategy_name]["available"] = False
 
         st.session_state.last_search_query = search_query
         st.session_state.last_search_results = results_by_strategy
@@ -1219,6 +1381,19 @@ if search_requested:
         st.session_state.last_search_gold_pmids = gold_pmids
         st.session_state.last_search_eval_qid = eval_qid
         st.session_state.reveal_gold_pmids = False
+
+if st.session_state.evaluation_mode and selected_evaluation:
+    current_verdicts = evaluation_verdicts(
+        st.session_state.last_search_results,
+        st.session_state.last_search_errors,
+        availability,
+        selected_evaluation,
+        st.session_state.last_search_query,
+        st.session_state.last_search_eval_qid,
+        st.session_state.last_search_top_k,
+        top_k,
+    )
+    render_evaluation_verdict_strip(current_verdicts, top_k)
 
 with history_container:
     st.markdown("### Recent searches")
