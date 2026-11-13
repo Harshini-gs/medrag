@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 import chromadb
+import altair as alt
+import pandas as pd
 import streamlit as st
 
 # --------------------------------------------------
@@ -30,6 +32,36 @@ from retrievers import (
 
 CHROMA_PATH = ROOT_DIR / "chroma_db"
 EVAL_PATH = ROOT_DIR / "data" / "eval_set.json"
+RESULTS_PATH = ROOT_DIR / "results"
+ANALYSIS_REPORTS = {
+    "Summary metrics": RESULTS_PATH / "summary.csv",
+    "Question-level retrieval results": RESULTS_PATH / "retrieval_results.csv",
+    "Recall@5 by question type": RESULTS_PATH / "recall5_by_type.csv",
+    "Statistical tests": RESULTS_PATH / "statistical_tests.csv",
+    "Error analysis": RESULTS_PATH / "error_analysis.csv",
+}
+ANALYSIS_CHARTS = (
+    (
+        "Recall comparison",
+        "recall_comparison.png",
+        "Recall@1 and Recall@5 hit rates across the retrieval strategies.",
+    ),
+    (
+        "MRR comparison",
+        "mrr_comparison.png",
+        "Mean reciprocal rank summarizes how highly the first relevant result is ranked.",
+    ),
+    (
+        "Question-type comparison",
+        "question_type_comparison.png",
+        "Recall@5 is broken down by the question categories in the evaluation set.",
+    ),
+    (
+        "Error analysis",
+        "error_analysis.png",
+        "Question outcome categories and per-strategy Recall@5 failures.",
+    ),
+)
 
 STRATEGIES = (
     ("BM25", "bm25"),
@@ -290,6 +322,101 @@ def clear_search_results():
     st.session_state.last_search_eval_qid = ""
 
 
+def evaluation_verdicts(
+    results_by_strategy,
+    errors_by_strategy,
+    availability,
+    evaluation,
+    last_search_query,
+    last_search_eval_qid,
+    last_search_top_k,
+    top_k,
+):
+    results_match_evaluation = bool(
+        evaluation
+        and last_search_eval_qid == evaluation["qid"]
+        and last_search_query == evaluation["question"]
+    )
+    gold_pmids = (
+        {str(pmid) for pmid in evaluation["gold_pmids"]}
+        if evaluation
+        else set()
+    )
+    verdicts = {}
+
+    for strategy_name, _ in STRATEGIES:
+        strategy_available = availability[strategy_name]["available"]
+        reranker_pending = (
+            strategy_name == "Hybrid + Rerank"
+            and availability["Hybrid"]["available"]
+            and not st.session_state.get("reranker_initialization_error")
+            and not st.session_state.get("reranker_initialized")
+        )
+
+        if not strategy_available and not reranker_pending:
+            verdicts[strategy_name] = "unavailable"
+            continue
+        if not results_match_evaluation:
+            verdicts[strategy_name] = "pending"
+            continue
+        if strategy_name in errors_by_strategy:
+            verdicts[strategy_name] = "unavailable"
+            continue
+        if strategy_name not in results_by_strategy:
+            verdicts[strategy_name] = "pending"
+            continue
+
+        documents = results_by_strategy[strategy_name]
+        inspected_count = min(top_k, len(documents))
+        if any(
+            str(document.get("pmid", "")) in gold_pmids
+            for document in documents[:inspected_count]
+        ):
+            verdicts[strategy_name] = "correct"
+        elif len(documents) < top_k and top_k != last_search_top_k:
+            verdicts[strategy_name] = "pending"
+        else:
+            verdicts[strategy_name] = "incorrect"
+
+    return verdicts
+
+
+def render_evaluation_verdict_strip(verdicts, top_k):
+    verdict_details = {
+        "correct": ("✓", "Correct", "correct"),
+        "incorrect": ("✗", "Incorrect", "incorrect"),
+        "unavailable": ("—", "Unavailable", "neutral"),
+        "pending": ("…", "Pending", "neutral"),
+    }
+    items = []
+    for strategy_name, _ in STRATEGIES:
+        verdict = verdicts[strategy_name]
+        icon, label, style = verdict_details[verdict]
+        items.append(
+            f'<span class="evaluation-verdict-item" '
+            f'aria-label="{html.escape(strategy_name)}: {label}">'
+            f'<span class="evaluation-verdict-name">'
+            f'{html.escape(strategy_name)}</span>'
+            f'<span class="evaluation-verdict-icon {style}">'
+            f'{icon}</span>'
+            f'<span class="evaluation-verdict-status {style}">'
+            f'{label}</span></span>'
+        )
+
+    st.markdown(
+        f'<div class="evaluation-verdict-strip" '
+        f'aria-label="Evaluation Verdict, Top {top_k}">'
+        f'<span class="evaluation-verdict-heading">'
+        f'Evaluation Verdict · Top {top_k}</span>'
+        f'{"".join(items)}</div>',
+        unsafe_allow_html=True,
+    )
+    st.caption(
+        "A strategy is marked correct if it retrieves at least one Gold PMID "
+        "within the selected top-k results."
+    )
+
+
 def add_search_to_history(query):
     history = st.session_state.search_history
     normalized_query = query.casefold()
@@ -374,6 +501,516 @@ def copy_pmid_control(pmid, control_id):
         }})();
         </script>
     """
+
+
+@st.cache_data
+def load_analysis_csv(path):
+    report_path = Path(path)
+    if not report_path.is_file():
+        return None, f"Report not found: {report_path}"
+    try:
+        return pd.read_csv(report_path), None
+    except (
+        OSError,
+        UnicodeError,
+        pd.errors.EmptyDataError,
+        pd.errors.ParserError,
+        ValueError,
+    ) as error:
+        return None, f"Could not load {report_path.name}: {error}"
+
+
+def analysis_strategy_label(strategy):
+    labels = {
+        "bm25": "BM25",
+        "minilm": "MiniLM",
+        "medcpt": "MedCPT",
+        "hybrid": "Hybrid",
+        "hybrid_rerank": "Hybrid + Rerank",
+    }
+    return labels.get(str(strategy), str(strategy))
+
+
+def render_analysis_dashboard():
+    st.markdown(
+        '<div class="brand-kicker">MEDICAL LITERATURE WORKSPACE</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<h1 class="page-heading">Analysis &amp; Evaluation</h1>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<p class="page-description">'
+        'Experimental results generated from the existing evaluation reports. '
+        'Opening this section does not run retrieval experiments.'
+        '</p>',
+        unsafe_allow_html=True,
+    )
+
+    reports = {
+        report_name: load_analysis_csv(str(report_path))
+        for report_name, report_path in ANALYSIS_REPORTS.items()
+    }
+    summary, summary_error = reports["Summary metrics"]
+    question_results, question_results_error = reports[
+        "Question-level retrieval results"
+    ]
+
+    st.markdown(
+        '<div class="section-heading">Overall experimental summary</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="section-description">'
+        'Counts and averages below are read from the generated reports.'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    strategy_count = None
+    question_count = None
+    if summary is not None and {"strategy", "n_questions"}.issubset(summary.columns):
+        strategy_count = summary["strategy"].nunique()
+        question_count = pd.to_numeric(
+            summary["n_questions"], errors="coerce"
+        ).max()
+    elif question_results is not None and {
+        "strategy", "qid"
+    }.issubset(question_results.columns):
+        strategy_count = question_results["strategy"].nunique()
+        question_count = question_results["qid"].nunique()
+
+    metric_columns = st.columns(3)
+    metric_columns[0].metric(
+        "Retrieval strategies",
+        str(strategy_count) if strategy_count is not None else "Unavailable",
+    )
+    metric_columns[1].metric(
+        "Evaluation questions",
+        (
+            f"{int(question_count):,}"
+            if pd.notna(question_count)
+            else "Unavailable"
+        ),
+    )
+    metric_columns[2].metric(
+        "Completed retrieval runs",
+        (
+            f"{len(question_results):,}"
+            if question_results is not None
+            else "Unavailable"
+        ),
+    )
+    if summary_error:
+        st.info(summary_error)
+    if question_results_error:
+        st.info(question_results_error)
+
+    st.markdown(
+        '<div class="section-heading">Retrieval performance comparison</div>',
+        unsafe_allow_html=True,
+    )
+    if summary is None:
+        st.info(summary_error)
+    else:
+        required_metrics = {
+            "strategy", "recall1", "recall5", "mrr", "n_questions"
+        }
+        missing_metrics = required_metrics - set(summary.columns)
+        if missing_metrics:
+            st.warning(
+                "Summary report is missing required columns: "
+                + ", ".join(sorted(missing_metrics))
+            )
+        else:
+            comparison = summary.copy()
+            comparison["strategy"] = comparison["strategy"].map(
+                analysis_strategy_label
+            )
+            comparison = comparison.rename(columns={
+                "strategy": "Strategy",
+                "recall1": "Recall@1",
+                "recall5": "Recall@5",
+                "mrr": "MRR",
+                "n_questions": "Questions",
+            })
+            metric_format = {
+                column: st.column_config.NumberColumn(format="%.4f")
+                for column in ("Recall@1", "Recall@5", "MRR")
+            }
+            if "mean_latency_s" in comparison.columns:
+                comparison = comparison.rename(
+                    columns={"mean_latency_s": "Mean latency (s)"}
+                )
+                metric_format["Mean latency (s)"] = (
+                    st.column_config.NumberColumn(format="%.4f")
+                )
+            st.dataframe(
+                comparison,
+                hide_index=True,
+                width="stretch",
+                column_config=metric_format,
+            )
+            st.caption(
+                "Recall@1 and Recall@5 are average binary hit rates at those "
+                "cutoffs; MRR is mean reciprocal rank across questions."
+            )
+
+    st.markdown(
+        '<div class="section-heading">Research charts</div>',
+        unsafe_allow_html=True,
+    )
+    for chart_row in range(0, len(ANALYSIS_CHARTS), 2):
+        chart_columns = st.columns(2, gap="large")
+        for chart_index, chart_column in enumerate(
+            chart_columns, start=chart_row
+        ):
+            title, filename, explanation = ANALYSIS_CHARTS[chart_index]
+            chart_path = RESULTS_PATH / "charts" / filename
+            with chart_column:
+                st.markdown(f"#### {title}")
+                if chart_path.is_file():
+                    try:
+                        st.image(str(chart_path), width="stretch")
+                    except (OSError, ValueError) as error:
+                        st.warning(f"Could not display {filename}: {error}")
+                else:
+                    st.info(f"Chart unavailable: {chart_path}")
+                st.caption(explanation)
+
+    st.markdown(
+        '<div class="section-heading">Latency analysis</div>',
+        unsafe_allow_html=True,
+    )
+    if summary is not None and {
+        "strategy", "mean_latency_s"
+    }.issubset(summary.columns):
+        latency = summary[["strategy", "mean_latency_s"]].copy()
+        latency["strategy"] = latency["strategy"].map(analysis_strategy_label)
+        latency["mean_latency_s"] = pd.to_numeric(
+            latency["mean_latency_s"], errors="coerce"
+        )
+        latency = latency.dropna(subset=["mean_latency_s"])
+        if not latency.empty:
+            latency_chart = alt.Chart(latency).encode(
+                x=alt.X(
+                    "strategy:N",
+                    sort=latency["strategy"].tolist(),
+                    axis=alt.Axis(title="Retrieval strategy", labelAngle=-20),
+                ),
+                y=alt.Y(
+                    "mean_latency_s:Q",
+                    scale=alt.Scale(
+                        type="symlog",
+                        domainMin=0,
+                        constant=0.01,
+                    ),
+                    axis=alt.Axis(
+                        title="Mean retrieval execution time (seconds)"
+                    ),
+                ),
+                tooltip=[
+                    alt.Tooltip("strategy:N", title="Retrieval strategy"),
+                    alt.Tooltip(
+                        "mean_latency_s:Q",
+                        title="Mean latency (seconds)",
+                        format=".4f",
+                    ),
+                ],
+            )
+            st.altair_chart(
+                latency_chart.mark_bar().encode(
+                    color=alt.Color(
+                        "strategy:N",
+                        legend=None,
+                        scale=alt.Scale(scheme="tableau10"),
+                    )
+                )
+                + latency_chart.mark_text(
+                    dy=-8,
+                    fontSize=11,
+                    color="#192638",
+                ).encode(
+                    text=alt.Text("mean_latency_s:Q", format=".4f")
+                ),
+                width="stretch",
+            )
+            latency_display = latency.rename(columns={
+                "strategy": "Strategy",
+                "mean_latency_s": "Mean latency (seconds)",
+            })
+            st.dataframe(
+                latency_display,
+                hide_index=True,
+                width="stretch",
+                column_config={
+                    "Mean latency (seconds)": st.column_config.NumberColumn(
+                        format="%.4f"
+                    )
+                },
+            )
+        else:
+            st.info("The summary report has no numeric latency values.")
+    else:
+        st.info(
+            "Mean latency is unavailable because the summary report or its "
+            "`mean_latency_s` column is missing."
+        )
+    st.caption(
+        "Latency is the measured retrieval execution time, not a measure of "
+        "clinical performance."
+    )
+
+    st.markdown(
+        '<div class="section-heading">Question-type analysis</div>',
+        unsafe_allow_html=True,
+    )
+    question_types, question_types_error = reports["Recall@5 by question type"]
+    if question_types is None:
+        st.info(question_types_error)
+    elif "strategy" not in question_types.columns:
+        st.warning("Question-type report is missing its strategy column.")
+    else:
+        question_type_display = question_types.copy()
+        question_type_display["strategy"] = question_type_display[
+            "strategy"
+        ].map(analysis_strategy_label)
+        question_type_display = question_type_display.rename(
+            columns={"strategy": "Strategy"}
+        )
+        category_config = {
+            column: st.column_config.NumberColumn(format="%.4f")
+            for column in question_type_display.columns
+            if column != "Strategy"
+        }
+        st.dataframe(
+            question_type_display,
+            hide_index=True,
+            width="stretch",
+            column_config=category_config,
+        )
+        if category_config:
+            category_columns = list(category_config)
+            question_type_chart_data = question_type_display.melt(
+                id_vars="Strategy",
+                value_vars=category_columns,
+                var_name="Question type",
+                value_name="Recall@5",
+            )
+            strategy_order = question_type_display["Strategy"].tolist()
+            grouped_recall_chart = alt.Chart(
+                question_type_chart_data
+            ).mark_bar().encode(
+                x=alt.X(
+                    "Question type:N",
+                    sort=category_columns,
+                    axis=alt.Axis(title="Question type"),
+                ),
+                xOffset=alt.XOffset(
+                    "Strategy:N",
+                    sort=strategy_order,
+                ),
+                y=alt.Y(
+                    "Recall@5:Q",
+                    scale=alt.Scale(domain=[0, 1]),
+                    axis=alt.Axis(title="Recall@5", format=".0%"),
+                ),
+                color=alt.Color(
+                    "Strategy:N",
+                    sort=strategy_order,
+                    scale=alt.Scale(scheme="tableau10"),
+                    legend=alt.Legend(
+                        title="Retrieval strategy",
+                        orient="bottom",
+                        columns=3,
+                    ),
+                ),
+                tooltip=[
+                    alt.Tooltip("Question type:N"),
+                    alt.Tooltip("Strategy:N"),
+                    alt.Tooltip("Recall@5:Q", format=".4f"),
+                ],
+            ).properties(height=360)
+            st.altair_chart(
+                grouped_recall_chart,
+                width="stretch",
+            )
+        st.caption(
+            "Category names and Recall@5 values are taken from "
+            "`recall5_by_type.csv`."
+        )
+
+    st.markdown(
+        '<div class="section-heading">Statistical testing</div>',
+        unsafe_allow_html=True,
+    )
+    statistical_tests, statistical_error = reports["Statistical tests"]
+    if statistical_tests is None:
+        st.info(statistical_error)
+    else:
+        required_test_columns = {
+            "s1", "s2", "wilcoxon_stat", "p_raw", "p_adjusted",
+            "significant_at_0.05",
+        }
+        missing_test_columns = required_test_columns - set(
+            statistical_tests.columns
+        )
+        if missing_test_columns:
+            st.warning(
+                "Statistical test report is missing columns: "
+                + ", ".join(sorted(missing_test_columns))
+            )
+        else:
+            tests_display = statistical_tests.rename(columns={
+                "s1": "Strategy 1",
+                "s2": "Strategy 2",
+                "wilcoxon_stat": "Wilcoxon statistic",
+                "p_raw": "Raw p-value",
+                "p_adjusted": "Holm-adjusted p-value",
+                "significant_at_0.05": "Significant at 0.05 (reported)",
+            }).copy()
+            tests_display["Strategy 1"] = tests_display[
+                "Strategy 1"
+            ].map(analysis_strategy_label)
+            tests_display["Strategy 2"] = tests_display[
+                "Strategy 2"
+            ].map(analysis_strategy_label)
+            st.markdown(
+                "Pairwise Wilcoxon signed-rank tests with Holm–Bonferroni "
+                "adjustment (as identified by the analysis script)."
+            )
+            test_number_columns = (
+                "Wilcoxon statistic",
+                "Raw p-value",
+                "Holm-adjusted p-value",
+            )
+            st.dataframe(
+                tests_display,
+                hide_index=True,
+                width="stretch",
+                column_config={
+                    column: st.column_config.NumberColumn(format="%.6f")
+                    for column in test_number_columns
+                },
+            )
+            st.caption(
+                "The significance flag is displayed as supplied in the CSV. "
+                "The omnibus Friedman result is printed by `analyse.py` but "
+                "is not persisted in the available reports."
+            )
+
+    st.markdown(
+        '<div class="section-heading">Error analysis</div>',
+        unsafe_allow_html=True,
+    )
+    error_analysis, error_analysis_error = reports["Error analysis"]
+    if error_analysis is None:
+        st.info(error_analysis_error)
+    elif "category" not in error_analysis.columns:
+        st.warning("Error-analysis report is missing its category column.")
+    else:
+        category_counts = error_analysis["category"].value_counts(
+            dropna=False
+        )
+        category_summary = pd.DataFrame({
+            "Error category": category_counts.index,
+            "Questions": category_counts.values,
+            "Share of questions": category_counts.values
+            / max(len(error_analysis), 1),
+        })
+        st.dataframe(
+            category_summary,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Share of questions": st.column_config.NumberColumn(
+                    format="percent"
+                )
+            },
+        )
+        failure_columns = [
+            strategy
+            for _, strategy in STRATEGIES
+            if strategy in error_analysis.columns
+        ]
+        if failure_columns:
+            failure_counts = pd.DataFrame({
+                "Strategy": [
+                    analysis_strategy_label(strategy)
+                    for strategy in failure_columns
+                ],
+                "Failed questions (Recall@5 = 0)": [
+                    pd.to_numeric(
+                        error_analysis[strategy], errors="coerce"
+                    ).eq(0).sum()
+                    for strategy in failure_columns
+                ],
+            })
+            st.dataframe(
+                failure_counts,
+                hide_index=True,
+                width="stretch",
+            )
+        with st.expander("View question-level error analysis"):
+            error_details = error_analysis.copy()
+            if "strategy" in error_details.columns:
+                error_details["strategy"] = error_details[
+                    "strategy"
+                ].map(analysis_strategy_label)
+            st.dataframe(
+                error_details,
+                hide_index=True,
+                width="stretch",
+            )
+        st.caption(
+            "Categories use Recall@5 across strategies: `all_fail` means none "
+            "succeed, `partial_fail` a mix, `solo_winner` exactly one succeeds, "
+            "and `all_succeed` that all succeed. Outcomes are read directly "
+            "from `error_analysis.csv`."
+        )
+
+    st.markdown(
+        '<div class="section-heading">Download reports</div>',
+        unsafe_allow_html=True,
+    )
+    download_columns = st.columns(3)
+    for index, (report_name, report_path) in enumerate(
+        ANALYSIS_REPORTS.items()
+    ):
+        with download_columns[index % len(download_columns)]:
+            if not report_path.is_file():
+                st.button(
+                    report_path.name,
+                    disabled=True,
+                    width="stretch",
+                    key=f"missing_report_{index}",
+                )
+                st.caption(f"Unavailable: {report_path}")
+                continue
+            try:
+                report_contents = report_path.read_bytes()
+            except OSError as error:
+                st.warning(f"Could not read {report_path.name}: {error}")
+                continue
+            st.download_button(
+                report_name,
+                data=report_contents,
+                file_name=report_path.name,
+                mime="text/csv",
+                key=f"download_analysis_report_{index}",
+                width="stretch",
+            )
+
+    st.markdown(
+        """
+        <div class="footer-note">
+            MedRAG Research Prototype &nbsp;·&nbsp;
+            PubMed abstract corpus &nbsp;·&nbsp;
+            Experimental retrieval study
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 if "search_history" not in st.session_state:
@@ -808,6 +1445,71 @@ html, body, [class*="css"] {
     color: var(--teal) !important;
 }
 
+.evaluation-verdict-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    margin: 0.8rem 0 1rem;
+    padding: 0.35rem 0.55rem;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.evaluation-verdict-heading,
+.evaluation-verdict-item {
+    padding: 0.2rem 0.55rem;
+    white-space: nowrap;
+}
+
+.evaluation-verdict-heading {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.evaluation-verdict-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-left: 1px solid var(--border);
+}
+
+.evaluation-verdict-name {
+    font-weight: 500;
+}
+
+.evaluation-verdict-icon,
+.evaluation-verdict-status {
+    font-weight: 600;
+}
+
+.evaluation-verdict-icon {
+    font-size: 14px;
+}
+
+.evaluation-verdict-status {
+    font-size: 11px;
+}
+
+.evaluation-verdict-icon.correct,
+.evaluation-verdict-status.correct {
+    color: #147D52;
+}
+
+.evaluation-verdict-icon.incorrect,
+.evaluation-verdict-status.incorrect {
+    color: #B42318;
+}
+
+.evaluation-verdict-icon.neutral,
+.evaluation-verdict-status.neutral {
+    color: #7A8797;
+}
+
 .result-metadata {
     display: flex;
     flex-wrap: wrap;
@@ -950,6 +1652,16 @@ with st.sidebar:
 
     st.divider()
 
+    st.markdown("### Workspace")
+    app_section = st.radio(
+        "Workspace section",
+        ("Research Search", "Analysis & Evaluation"),
+        key="app_section",
+        label_visibility="collapsed",
+    )
+
+    st.divider()
+
     st.markdown("### Search configuration")
 
     st.markdown(
@@ -1050,6 +1762,11 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 
+if app_section == "Analysis & Evaluation":
+    render_analysis_dashboard()
+    st.stop()
+
+
 # --------------------------------------------------
 # Main header
 # --------------------------------------------------
@@ -1107,6 +1824,14 @@ if st.session_state.evaluation_mode and evaluation_questions:
         on_change=populate_evaluation_query,
     )
 
+selected_evaluation = next(
+    (
+        entry for entry in evaluation_questions
+        if entry["qid"] == st.session_state.get("evaluation_question_id")
+    ),
+    None,
+)
+
 with st.form("research_search", border=False):
     query = st.text_input(
         "Research question",
@@ -1160,14 +1885,6 @@ if search_requested:
         results_by_strategy = {}
         errors_by_strategy = {}
 
-        selected_evaluation = next(
-            (
-                entry for entry in evaluation_questions
-                if entry["qid"]
-                == st.session_state.get("evaluation_question_id")
-            ),
-            None,
-        )
         gold_pmids = []
         eval_qid = ""
         if (
@@ -1204,6 +1921,7 @@ if search_requested:
                     st.session_state.pop(
                         "reranker_initialization_error", None
                     )
+                    availability[strategy_name]["available"] = True
             except Exception as error:
                 errors_by_strategy[strategy_name] = str(error)
                 if strategy_name == "Hybrid + Rerank":
@@ -1211,6 +1929,7 @@ if search_requested:
                     st.session_state.reranker_initialization_error = str(
                         error
                     )
+                    availability[strategy_name]["available"] = False
 
         st.session_state.last_search_query = search_query
         st.session_state.last_search_results = results_by_strategy
@@ -1219,6 +1938,19 @@ if search_requested:
         st.session_state.last_search_gold_pmids = gold_pmids
         st.session_state.last_search_eval_qid = eval_qid
         st.session_state.reveal_gold_pmids = False
+
+if st.session_state.evaluation_mode and selected_evaluation:
+    current_verdicts = evaluation_verdicts(
+        st.session_state.last_search_results,
+        st.session_state.last_search_errors,
+        availability,
+        selected_evaluation,
+        st.session_state.last_search_query,
+        st.session_state.last_search_eval_qid,
+        st.session_state.last_search_top_k,
+        top_k,
+    )
+    render_evaluation_verdict_strip(current_verdicts, top_k)
 
 with history_container:
     st.markdown("### Recent searches")
